@@ -6,12 +6,12 @@ Ainda tá em fase de teste.
 
 ## Instalar
 
-1. Baixa o `RogerioPaste-0.7.1-teste.zip` em [Releases](https://github.com/seenderxd-dev/rogerio-paste/releases).
-2. Extrai o zip numa pasta.
-3. Fecha o Premiere e dá dois cliques em `INSTALAR.cmd`.
+1. Baixa o `Instalar-Rogerio-Paste-0.7.1.exe` em [Releases](https://github.com/seenderxd-dev/rogerio-paste/releases).
+2. Fecha o Premiere, abre o instalador e clica em **Instalar**.
+3. No fim ele mostra os 3 passos da extensão do Chrome (tem botão pra abrir a pasta dela).
 4. No Premiere: Janela > Extensões > Rogério Paste.
 
-Windows, Premiere Pro 2025 ou 2026.
+Windows, Premiere Pro 2025 ou 2026. Pra desinstalar: Configurações do Windows > Aplicativos > Rogério Paste.
 
 ## Atualizações
 
