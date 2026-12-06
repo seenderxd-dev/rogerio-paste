@@ -1,0 +1,301 @@
+// Coordena o painel.
+var nodeCrypto = require("crypto"); // "crypto" sozinho é do navegador e não pode ser trocado
+var operacao = null, atualizando = false; // atualizando: versao nova trocada, so falta recarregar
+var NAVEGADORES = /^(chrome|msedge|firefox|brave|opera|vivaldi|chromium|arc|librewolf|waterfox|zen)$/;
+var HORA = 36e5;
+// Quanto o painel espera o ajudante. Sempre mais que o prazo interno dele (Ajudante.cs: 25, 100 e 170 s), para a mensagem
+// certa vir do ajudante e não um "demorou" do painel.
+var PRAZO_LER = 30000, PRAZO_BAIXAR = 120000, PRAZO_CONVERTER = 200000;
+
+function mostrar(t) { document.getElementById("saida").textContent = t; }
+
+function travar(sim) {
+  document.querySelectorAll("button").forEach(function (b) { if (b.id !== "liberar") b.disabled = sim; });
+}
+
+// A operação ainda é a atual? Depois de "Liberar o painel", a abandonada para no próximo passo (nunca lê, pergunta ou cola atrasada).
+// Os testes de desenvolvimento usam ids derivados ("<id>-<n>").
+function viva(id) {
+  return !!operacao && (operacao.id === id || String(id).indexOf(operacao.id + "-") === 0);
+}
+
+function seguir(id) {
+  if (!viva(id)) throw erro("liberado");
+}
+
+function demorando(travou) {
+  mostrar(travou ? "O Premiere parou de responder às extensões. Salve o projeto e reinicie o Premiere. Se precisar usar o painel antes disso, clique em Liberar o painel."
+    : "O Premiere ainda não respondeu. Espere: os botões voltam quando ele terminar.");
+  if (travou && operacao) document.getElementById("liberar").hidden = false;
+}
+
+// Uma operação por vez. Ela acaba com a resposta ou quando o usuário libera o painel (Premiere travado).
+async function executar(nome, f) {
+  if (operacao || atualizando) return { codigo: "painel_ocupado", texto: explicar({ codigo: "painel_ocupado" }) };
+  var inicio = Date.now(), codigo = "ok", detalhe, texto, op = { id: inicio.toString(36) + Math.random().toString(36).slice(2, 8), nome: nome };
+  operacao = op;
+  travar(true);
+  mostrar("Trabalhando...");
+  try {
+    var liberar = new Promise(function (certo, errado) { op.liberar = function () { errado(erro("liberado")); }; });
+    texto = await Promise.race([f(op.id), liberar]);
+  } catch (e) {
+    codigo = (e && e.codigo) || "erro_no_painel";
+    detalhe = e && (e.detalhe || (!e.codigo && (e.name + ": " + e.message))); // erro inesperado do próprio painel: o tipo e a frase técnica
+    texto = explicar({ codigo: codigo });
+  } finally {
+    document.getElementById("liberar").hidden = true;
+    document.getElementById("pergunta").hidden = true; // pergunta de uma operação que acabou (ou foi liberada) não fica na tela
+    registrar({ id: op.id, operacao: nome, codigo: codigo, ms: Date.now() - inicio, detalhe: detalhe });
+    operacao = null;
+    travar(false);
+  }
+  mostrar(texto);
+  return { codigo: codigo, texto: texto };
+}
+
+// O pedido abandonado continua no Premiere: se ele voltar a responder, a colagem ainda pode acontecer (a mensagem avisa).
+document.getElementById("liberar").onclick = function () { if (operacao && operacao.liberar) operacao.liberar(); };
+
+function erroDeArquivo(x) {
+  if (x && x.codigo) return x;
+  var c = x && x.code;
+  return erro(c === "ENOSPC" ? "sem_espaco" : c === "EPERM" || c === "EACCES" || c === "EROFS" ? "sem_permissao" : "nao_salvou_arquivo", c);
+}
+
+// Impressão digital lida aos pedaços: um vídeo de 1 GB não ocupa a memória nem congela o painel.
+function impressao(arquivo) {
+  return new Promise(function (certo, errado) {
+    var h = nodeCrypto.createHash("sha256"), s = fs.createReadStream(arquivo);
+    s.on("error", function (x) { errado(erroDeArquivo(x)); });
+    s.on("data", function (d) { h.update(d); });
+    s.on("end", function () { certo(h.digest("hex")); });
+  });
+}
+
+// Sobras de uma gravação interrompida (painel ou Premiere fechado no meio). Só o padrão exato que o painel cria, e só com mais de 1 hora.
+// Vale a data mais nova entre criação e modificação: a cópia herda a data de modificação do original, que pode ser antiga.
+function limparParciais(pasta) {
+  var nomes = [];
+  try { nomes = fs.readdirSync(pasta); } catch (x) { return; }
+  nomes.filter(function (n) { return /^colado_[0-9a-f]{12}(?:_\d+-\d+)?(?:_\d+)?\.[a-z0-9]+\.parcial$/.test(n); }).forEach(function (n) {
+    var f = path.join(pasta, n);
+    try { var st = fs.statSync(f); if (Date.now() - Math.max(st.mtimeMs, st.birthtimeMs) > HORA) fs.unlinkSync(f); } catch (x) { registrar({ operacao: "parciais", codigo: x.code }); }
+  });
+}
+
+// Copia para uma pasta ao lado do projeto, com nome tirado do conteúdo. O arquivo só ganha o nome final depois de completo e conferido.
+// Nunca sobrescreve: se já existe um arquivo com esse nome e conteúdo diferente (o usuário editou), ele fica intocado e a cópia ganha outro nome.
+async function arquivar(origem, e, sufixo) {
+  if (!e.caminho || !path.isAbsolute(e.caminho)) throw erro("projeto_sem_pasta");
+  if (/Adobe Premiere Pro Auto-Save/i.test(e.caminho)) throw erro("projeto_do_auto_save");
+  var pasta = path.join(path.dirname(e.caminho), path.basename(e.caminho, path.extname(e.caminho)) + " - Rogério Paste");
+  var hash = await impressao(origem), base = "colado_" + hash.slice(0, 12) + (sufixo || ""), ext = path.extname(origem).toLowerCase(), destino, n;
+  try { await fs.promises.mkdir(pasta, { recursive: true }); } catch (x) { throw erroDeArquivo(x); }
+  limparParciais(pasta);
+  for (n = 1; n <= 50; n++) {
+    destino = path.join(pasta, base + (n > 1 ? "_" + n : "") + ext);
+    if (fs.existsSync(destino + ".parcial")) continue; // sobra de uma gravação interrompida (ou outra em andamento): usa o próximo nome
+    if (!fs.existsSync(destino)) break;
+    if (await impressao(destino) === hash) return destino; // mesmo conteúdo: reaproveita
+  }
+  if (n > 50) throw erro("nao_salvou_arquivo");
+  var parcial = destino + ".parcial", criou = false;
+  try {
+    await fs.promises.copyFile(origem, parcial, fs.constants.COPYFILE_EXCL);
+    criou = true; // daqui em diante a parcial é desta colagem: só esta pode apagá-la
+    if (await impressao(parcial) !== hash) throw erro("nao_salvou_arquivo");
+    await darNome(parcial, destino);
+    criou = false;
+    await fs.promises.unlink(parcial).catch(function () {});
+  } catch (x) {
+    if (criou) try { fs.unlinkSync(parcial); } catch (y) {}
+    if (x && x.code === "EEXIST" && fs.existsSync(destino) && await impressao(destino) === hash) return destino; // outra colagem igual chegou antes
+    throw erroDeArquivo(x);
+  }
+  return destino;
+}
+
+// Nome final sem nunca substituir: o "link" falha sozinho se o nome já existe (o rename do Windows substituiria).
+// Em disco sem esse recurso (FAT/exFAT, pendrives, algumas pastas sincronizadas), o erro varia (EISDIR, EPERM, ENOSYS...):
+// qualquer erro que não seja "já existe" usa a reserva, que copia com EXCL e também nunca substitui.
+async function darNome(parcial, destino) {
+  try { await fs.promises.link(parcial, destino); return; }
+  catch (x) { if (x.code === "EEXIST") throw x; }
+  if (fs.existsSync(destino)) throw Object.assign(erro("nao_salvou_arquivo"), { code: "EEXIST" });
+  await fs.promises.copyFile(parcial, destino, fs.constants.COPYFILE_EXCL);
+}
+
+function fracao(a, b) {
+  for (var x = a, y = b; y; ) { var z = x % y; x = y; y = z; }
+  return a / x + "/" + b / x;
+}
+
+// O navegador copia só um quadro, mas manda o endereço junto: busca o arquivo original para ver se é animado.
+async function original(r, provisorios, id) {
+  var link = r.tipo === "link", ext = "", b;
+  try { ext = (/\.([a-z0-9]+)$/i.exec(new URL(r.endereco).pathname) || ["", ""])[1].toLowerCase(); }
+  catch (x) { if (link) throw erro("endereco_bloqueado"); return r; } // endereço estranho: cola a imagem que já veio
+  if (!link && /^(jpe?g|png|svg|bmp)$/.test(ext)) return r;
+  seguir(id);
+  // Copiado de e-mail, Discord e outros programas: buscar o endereço avisa quem mandou que a imagem foi aberta.
+  if (!link && !NAVEGADORES.test(r.app || "") &&
+      !(await perguntar("Essa imagem veio " + (r.app ? "do programa \"" + r.app + "\"" : "de um programa") + ", não de um navegador. Buscar o original na internet para ver se é animada? Quem mandou a imagem pode ficar sabendo que ela foi aberta.", "Buscar"))) {
+    r.aviso = "Colei a imagem parada, sem buscar na internet.";
+    return r;
+  }
+  seguir(id); // a pergunta pode ter ficado aberta enquanto o painel era liberado
+  mostrar("Buscando o original no site...");
+  try { b = await ajudante({ comando: "baixar", pasta: TMP, endereco: r.endereco }, PRAZO_BAIXAR); }
+  catch (x) {
+    if (link) throw x;
+    seguir(id);
+    if (ext === "gif" && !(await perguntar("Não consegui buscar o GIF animado. " + explicar(x) + " Colar a imagem parada?", "Colar parada"))) throw erro("cancelado");
+    seguir(id);
+    r.aviso = "Não consegui ver se era animada. " + explicar(x);
+    return r;
+  }
+  provisorios.push(b.arquivo);
+  seguir(id);
+  // Alguns sites trocam a imagem por um aviso: a proporção tem de bater com a que foi copiada.
+  var outra = !link && Math.abs(b.largura / b.altura / (r.largura / r.altura) - 1) > 0.03;
+  return link || b.quadros > 1 && !outra ? b : r;
+}
+
+function perguntar(texto, sim) {
+  return new Promise(function (c) {
+    var p = document.getElementById("pergunta"), s = document.getElementById("sim"), n = document.getElementById("nao");
+    document.getElementById("texto").textContent = texto;
+    s.textContent = sim;
+    p.hidden = false;
+    s.disabled = n.disabled = false;
+    function fim(v) { return function () { p.hidden = true; c(v); }; }
+    s.onclick = fim(true);
+    n.onclick = fim(false);
+    s.focus(); // quem usa teclado ou leitor de tela percebe a pergunta
+  });
+}
+
+// Segundos inteiros: o Premiere arredonda os quebrados e o clipe sairia maior que o espaço conferido.
+function duracao() {
+  var s = Number(document.getElementById("duracao").value || document.getElementById("outra").value);
+  if (!(s >= 1 && s <= 600 && s % 1 === 0)) throw erro("duracao_invalida");
+  return s;
+}
+
+async function colarImagem(id, endereco) {
+  var t = performance.now(), segundos = duracao(); // antes de ler: duração errada não deixa provisório para trás
+  var avisar = function (travou) { if (viva(id)) demorando(travou); }; // aviso de uma operação abandonada não aparece na atual
+  var e = await premiere("estado", undefined, avisar); // a agulha vale a do clique
+  versaoPremiere = e.premiere || versaoPremiere;
+  seguir(id);
+  var r = endereco ? { tipo: "link", endereco: endereco } : await ajudante({ comando: "ler", pasta: TMP }, PRAZO_LER);
+  var pedido = { id: id, projetoId: e.projetoId, sequenciaId: e.sequenciaId, ticks: e.agulha, segundos: segundos }, provisorios = r.tipo === "imagem" ? [r.arquivo] : [];
+  try {
+    seguir(id);
+    if (r.tipo === "premiere") throw erro("use_ctrl_v");
+    if (r.endereco) r = await original(r, provisorios, id);
+    var converter = r.quadros > 1 || r.converter;
+    // Vídeo que vai ser convertido: o convertido é que fica guardado. Os demais vão para a pasta do projeto antes de importar.
+    pedido.caminho = r.video && converter ? r.arquivo : await arquivar(r.arquivo, e); // no GIF, o original fica guardado ao lado do vídeo
+    if (converter) {
+      var taxa = fracao(254016000000, Number(e.ticksPorQuadro)), v = await ajudante({ comando: "converter", pasta: TMP, arquivo: pedido.caminho, taxa: taxa }, PRAZO_CONVERTER);
+      provisorios.push(v.arquivo);
+      seguir(id);
+      pedido.animado = r.quadros > 1;
+      pedido.caminho = await arquivar(v.arquivo, e, pedido.animado ? "_" + taxa.replace("/", "-") : "");
+      if (pedido.animado) pedido.segundos = v.segundos;
+      if (typeof v.transparente === "boolean") r.transparente = v.transparente; // vale o que saiu da conversão
+    }
+    seguir(id); // último ponto de desistência: daqui em diante o Premiere coloca o clipe
+    var c = await premiere("colar", pedido, avisar);
+  } finally { provisorios.forEach(function (f) { fs.unlink(f, function () {}); }); } // criados agora pelo ajudante; só depois de importar
+  return { leitura: r, clipe: c, estado: e, animado: !!pedido.animado, ms: Math.round(performance.now() - t) };
+}
+
+async function colar(id, endereco) {
+  var f = await colarImagem(id, endereco), r = f.leitura, c = f.clipe;
+  // Projeto e versão sempre na resposta: com dois Premieres abertos, o usuário vê onde a imagem entrou.
+  return "Colado na V" + c.faixa + " do projeto \"" + f.estado.projeto + "\" (Premiere " + f.estado.premiere + ") em " + f.ms + " ms\n" +
+    (f.animado ? (r.video ? "Vídeo sem som. " : "GIF animado. ") : "") + (r.transparente ? "Com transparência." : "Sem transparência.") +
+    (r.photoshop && !r.transparente ? " O Photoshop não enviou a transparência; exporte em PNG para manter." : "") +
+    ((r.descartados || []).length ? "\nO formato " + r.descartados.join(", ") + " veio com defeito; usei " + r.formato + "." : "") +
+    (r.aviso ? "\n" + r.aviso : "") +
+    (c.coberto ? "\nAtenção: há clipe por cima, a imagem pode não aparecer." : "");
+}
+
+document.getElementById("colar").onclick = function () { return executar("colar", colar); };
+// O clique não deixa o foco no botão: senão o Espaço (play) ou o Enter, com o painel em foco, colariam de novo.
+document.getElementById("colar").onmousedown = function (e) { e.preventDefault(); };
+
+// Duração escolhida: fica lembrada para a próxima vez.
+(function () {
+  var d = document.getElementById("duracao"), o = document.getElementById("outra"), g = (localStorage.getItem("duracao") || "3,4").split(",");
+  d.value = g[0];
+  o.value = g[1];
+  o.hidden = d.value !== "";
+  d.onchange = o.onchange = function () {
+    o.hidden = d.value !== "";
+    localStorage.setItem("duracao", d.value + "," + o.value);
+  };
+})();
+
+var ultimoErroCanal = null, canal = null; // canal: o servidor que recebe o Chrome (a atualização fecha antes de recarregar)
+
+function avisoCanal(t) {
+  var a = document.getElementById("canal");
+  a.textContent = t;
+  a.hidden = !t;
+}
+
+// Pedidos da extensão do Chrome chegam por aqui. O ajudante confere que este canal é do mesmo usuário antes de mandar o endereço.
+(function ouvir() {
+  var s = require("net").createServer(function (c) {
+    var t = "";
+    c.setEncoding("utf8");
+    c.setTimeout(10000, function () { if (t !== null) c.destroy(); }); // conexão parada antes do pedido
+    c.on("error", function () {}); // o Chrome desistiu de esperar: a colagem em andamento termina normalmente
+    c.on("data", async function (d) {
+      if (t === null) return;
+      t += d;
+      if (t.length > 40000) return c.destroy();
+      if (t.indexOf("\n") < 0) return;
+      var p;
+      try { p = JSON.parse(t); } catch (e) { return c.destroy(); }
+      t = null;
+      c.setTimeout(0); // daqui em diante a colagem pode demorar o quanto o Premiere precisar
+      if (!p || typeof p.endereco !== "string" || !/^https?:\/\//i.test(p.endereco)) return c.end(JSON.stringify({ codigo: "endereco_bloqueado", texto: explicar({ codigo: "endereco_bloqueado" }) }));
+      c.end(JSON.stringify(await executar("navegador", function (id) { return colar(id, p.endereco); })));
+    });
+  });
+  s.maxConnections = 4;
+  canal = s;
+  s.on("listening", function () { avisoCanal(""); ultimoErroCanal = null; });
+  // Nome já em uso: outro Premiere (ou outro programa) recebe os pedidos do Chrome. Avisa e tenta de novo a cada 5 s.
+  s.on("error", function (e) {
+    var c = e && e.code;
+    // Com dois Premieres o erro se repete a cada 5 s: registra só a mudança. O código do Windows vai no detalhe.
+    if (c !== ultimoErroCanal) registrar({ operacao: "canal", codigo: c === "EADDRINUSE" ? "canal_ocupado" : "canal_falhou", detalhe: c });
+    ultimoErroCanal = c;
+    avisoCanal(e && e.code === "EADDRINUSE"
+      ? "Outro Premiere aberto (ou outro programa) está recebendo o \"Jogar no Premiere\" do Chrome. Para receber neste, feche o outro."
+      : "O \"Jogar no Premiere\" do Chrome não está funcionando neste painel. Feche e abra o painel.");
+    setTimeout(ouvir, 5000);
+  });
+  s.listen("\\\\.\\pipe\\rogerio-paste-" + process.env.USERNAME);
+})();
+
+// Ferramentas de teste: só existem na instalação de desenvolvimento (instalar.ps1 -Dev). O pacote público não tem a pasta dev.
+if (fs.existsSync(path.join(RAIZ, "dev", "painel-dev.js"))) {
+  var dev = document.createElement("script");
+  dev.src = "dev/painel-dev.js";
+  document.body.appendChild(dev);
+}
+
+// Se o painel foi reaberto no meio de uma operação, esta pergunta só é respondida depois que ela terminar.
+// Depois de abrir, procura versão nova (atualizar.js), sem travar o painel.
+executar("abrir", async function () {
+  try { versaoPremiere = (await premiere("estado", undefined, demorando)).premiere || versaoPremiere; }
+  catch (e) { if (e.codigo !== "sem_sequencia" && e.codigo !== "sem_projeto") throw e; }
+  return avisoAtualizado || "Copie uma imagem ou GIF e clique em PASTE.";
+}).then(function () { procurarVersao(); enviarRelatos(); });

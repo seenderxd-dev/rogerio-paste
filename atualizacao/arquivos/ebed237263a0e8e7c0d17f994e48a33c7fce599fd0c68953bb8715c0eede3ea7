@@ -1,0 +1,69 @@
+// Pastas, provisórios e registro. Nada aqui pode impedir o painel de abrir: falha vira aviso no registro.
+var fs = require("fs"), path = require("path");
+
+var RAIZ = path.dirname(decodeURIComponent(location.pathname).replace(/^\//, ""));
+var DADOS = path.join(process.env.LOCALAPPDATA, "ClipboardPaste");
+var TMP = path.join(DADOS, "tmp");
+var REGISTRO = path.join(DADOS, "registro.jsonl");
+var DIA = 864e5, MAX_REGISTRO = 512 * 1024, MAX_RESULTADOS = 30;
+
+// Só códigos, tempos e o tipo técnico do erro: nunca nome de projeto, caminho, endereço ou conteúdo copiado.
+function registrar(linha) {
+  try {
+    linha.quando = new Date().toISOString();
+    if (linha.detalhe) linha.detalhe = limparDetalhe(linha.detalhe); else delete linha.detalhe;
+    if (fs.existsSync(REGISTRO) && fs.statSync(REGISTRO).size > MAX_REGISTRO) fs.renameSync(REGISTRO, REGISTRO + ".1");
+    fs.appendFileSync(REGISTRO, JSON.stringify(linha) + "\n");
+  } catch (e) { console.warn("registro", e.code); }
+  // Problema guardado também para o relatório (relatos.js). Os que acontecem antes do relatos.js carregar ficam só no registro.
+  try { if (linha.codigo && linha.codigo !== "ok" && typeof relatar === "function") relatar(linha); } catch (e) { console.warn("relato", e.code); }
+}
+
+// Nome da conta e nome da pasta do perfil (podem ser diferentes): os dois viram <usuário>.
+var nomeDoUsuario = new RegExp([process.env.USERNAME, path.basename(process.env.USERPROFILE || "")].filter(function (n) { return n && n.length > 1; })
+  .map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") || "\u0000", "gi");
+
+// Nome de arquivo de mídia ou projeto, mesmo sem pasta ("Viagem de Ana.mp4" vira "Viagem de <arquivo>").
+var ARQUIVO_DE_MIDIA = /[^\s"'<>|\\/]*\.(?:prproj|aep|psd|png|jpe?g|gif|webp|bmp|tiff?|heic|avif|mp4|m4v|mov|mkv|webm|avi|wmv|mxf|mp3|wav|aac|m4a)\b/gi;
+
+// Texto técnico de um erro sem nada pessoal: caminhos, endereços, arquivos e nomes de usuário viram marcadores; no máximo 160 letras.
+// Os caminhos vão até a aspa ou o fim da linha: pastas com espaço ("Ana Paula", "Cliente Nike") saem inteiras.
+function limparDetalhe(t) {
+  return String(t)
+    .replace(/(?:file|https?):\/\/[^\s"'<>]*/gi, "<endereço>")
+    .replace(/\bwww\.[^\s"'<>]+/gi, "<endereço>")
+    .replace(/[A-Za-z]:[\\/][^"'<>|\r\n]*/g, "<caminho>")                  // C:\... e C:/...
+    .replace(/\\\\[^"'<>|\r\n]+/g, "<caminho>")                            // \\servidor\...
+    .replace(/(^|[\s'"(=])(?:~|\/[A-Za-z0-9_$.-]+)\/[^"'<>|\r\n]*/g, "$1<caminho>") // /c/Users/..., ~/Desktop/... (ExtendScript)
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "<email>")
+    .replace(ARQUIVO_DE_MIDIA, "<arquivo>")
+    .replace(nomeDoUsuario, "<usuário>")
+    .slice(0, 160);
+}
+
+function apagarSe(pasta, padrao, velho) {
+  var nomes = [];
+  try { nomes = fs.readdirSync(pasta).filter(function (n) { return padrao.test(n); }).sort(); }
+  catch (e) { registrar({ operacao: "limpeza", codigo: e.code }); }
+  nomes.forEach(function (n, i) {
+    var f = path.join(pasta, n);
+    try { if (velho(f, i, nomes.length)) fs.unlinkSync(f); }
+    catch (e) { registrar({ operacao: "limpeza", codigo: e.code }); }
+  });
+}
+
+// Só apaga o que o próprio programa criou. Arquivo já colado fica na pasta do projeto e nunca passa por aqui.
+function limpar() {
+  apagarSe(TMP, /^cp_[0-9a-f]{32}\.[a-z0-9]+$/, function (f) { return Date.now() - fs.statSync(f).mtimeMs > DIA; });
+  apagarSe(DADOS, /^P\d-[\dTZ-]+\.json$/, function (f, i, total) { return i < total - MAX_RESULTADOS; });
+}
+
+function guardar(nome, dados) {
+  var arq = path.join(DADOS, nome + "-" + new Date().toISOString().replace(/[:.]/g, "-") + ".json");
+  fs.writeFileSync(arq, JSON.stringify(dados, null, 1));
+  return arq;
+}
+
+try { fs.mkdirSync(TMP, { recursive: true }); } catch (e) { console.warn("pasta", e.code); }
+limpar();
+setInterval(limpar, 36e5);

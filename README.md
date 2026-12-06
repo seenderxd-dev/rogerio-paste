@@ -1,22 +1,42 @@
 # Rogério Paste
 
-Painel pro Premiere Pro que cola imagem, print, GIF e vídeo direto na timeline. Vem junto uma extensão do Chrome pra mandar imagem ou GIF pro Premiere pelo botão direito ("Jogar no Premiere").
+Painel pro Premiere Pro que cola na timeline, na agulha, o que você copiou: imagem, print, GIF animado e WebP. Também cola vídeo a partir de um link. Vem junto uma extensão do Chrome pra mandar imagem ou GIF pro Premiere pelo botão direito ("Jogar no Premiere").
 
 Ainda tá em fase de teste.
 
+## Precisa ter
+
+- Windows 10 ou 11, 64 bits
+- Premiere Pro 2025 ou 2026
+- Google Chrome, só pro "Jogar no Premiere"
+
 ## Instalar
 
-1. Baixa o `Instalar-Rogerio-Paste-0.7.1.exe` em [Releases](https://github.com/seenderxd-dev/rogerio-paste/releases).
-2. Fecha o Premiere, abre o instalador e clica em **Instalar**.
-3. No fim ele mostra os 3 passos da extensão do Chrome (tem botão pra abrir a pasta dela).
+1. Baixa o `RogerioPaste-Setup-0.7.2.exe` em [Releases](https://github.com/seenderxd-dev/rogerio-paste/releases).
+2. Fecha o Premiere, abre o instalador e clica em **Instalar**. Instala só na sua conta do Windows, sem pedir administrador.
+3. No fim ele abre o passo a passo da extensão do Chrome.
 4. No Premiere: Janela > Extensões > Rogério Paste.
 
-Windows, Premiere Pro 2025 ou 2026. Pra desinstalar: Configurações do Windows > Aplicativos > Rogério Paste.
+O Windows pode mostrar a tela azul "O Windows protegeu o computador" porque é uma versão de teste ainda sem assinatura digital. Pra continuar: **Mais informações** > **Executar assim mesmo**.
+
+Pra conferir o download, compara o SHA-256 do arquivo com o que aparece na página da versão em Releases.
 
 ## Atualizações
 
-O próprio painel avisa quando sai versão nova. A pasta `atualizacao` daqui é de onde ele confere (as versões são assinadas).
+O próprio painel avisa quando sai versão nova e pergunta antes de atualizar. As versões são assinadas e o painel confere antes de trocar qualquer arquivo. A pasta `atualizacao` daqui é de onde ele confere.
+
+## Desinstalar
+
+Configurações do Windows > Aplicativos > Rogério Paste > Desinstalar. Depois, no Chrome, remove a extensão em `chrome://extensions`.
+
+## Privacidade
+
+Funciona no seu computador. A única coisa que vai pro autor é um relatório de problemas (códigos de erro, versões e tempos; nada do que você copiou, nem nome de projeto, nem caminho de pasta), e dá pra desligar no próprio painel, em "problemas". Detalhes em [PRIVACIDADE.md](PRIVACIDADE.md).
 
 ## Deu problema?
 
-No painel, clica em "problemas" e depois em "Mandar agora".
+No painel, clica em "problemas" e depois em "Mandar agora" (ou "Copiar relatório" pra mandar o texto).
+
+## Licença
+
+Uso gratuito, todos os direitos reservados. O instalador inclui o FFmpeg (LGPL); as licenças e a origem dele vão na pasta `docs` instalada junto (THIRD_PARTY.txt).
