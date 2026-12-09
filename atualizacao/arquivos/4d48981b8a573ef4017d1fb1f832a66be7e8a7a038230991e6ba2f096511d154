@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<title>Relic Paste</title>
+<style>
+  /* Windows fonts only. html[lang] picks the right glyphs for Japanese x Chinese (same characters, different shapes). */
+  body { margin: 12px; background: #1e1e1e; color: #ddd; font: 13px "Segoe UI", "Yu Gothic UI", "Meiryo UI", "Microsoft YaHei UI", sans-serif; }
+  html:lang(ja-JP) body { font-family: "Yu Gothic UI", "Meiryo UI", "Segoe UI", sans-serif; }
+  html:lang(zh-CN) body { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif; }
+  button { padding: 6px 10px; margin: 0 4px 8px 0; max-width: 100%; font-family: inherit; }
+  select { max-width: 100%; font-family: inherit; }
+  #colar { font-weight: 600; padding: 8px 24px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 15px; font-weight: 600; }
+  header span { flex: 1; }
+  #abrir-config { margin: 0; padding: 2px 8px; font-size: 15px; background: none; border: 1px solid #555; border-radius: 4px; color: #ccc; cursor: pointer; }
+  label { display: block; margin-bottom: 8px; }
+  input { width: 56px; }
+  pre { white-space: pre-wrap; word-break: break-word; user-select: text; font-family: inherit; }
+  #atualizacao, #config { background: #23324a; border: 1px solid #4a90e2; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; }
+  #config { background: #262626; border-color: #555; }
+  #atualizacao p, #config p { margin: 0 0 6px; font-weight: 600; }
+  #atualizacao #atu-mudou { margin: 0 0 8px; font-weight: normal; white-space: pre-line; }
+  #atu-sim { font-weight: 600; }
+  #rodape { display: block; margin-top: 8px; color: #888; }
+  #relatos { border: 1px solid #555; border-radius: 6px; padding: 8px 10px; margin-top: 10px; }
+  #rel-resumo { margin: 0 0 6px; white-space: pre-line; }
+  #rel-texto { width: 100%; box-sizing: border-box; font: 11px Consolas, monospace; margin-bottom: 6px; }
+  #relatos label input { width: auto; }
+  #atu-procurar, #rel-abrir { background: none; border: none; color: #7aa7e0; text-decoration: underline; padding: 0; margin: 0 0 0 8px; font: inherit; cursor: pointer; }
+</style>
+<!-- Texts: data-i18n = text, data-i18n-aria = aria-label and tooltip (i18n.js). The English here only shows if the scripts fail. -->
+<header><img src="logo.png" width="32" height="32" alt=""><span>Relic Paste</span><button id="abrir-config" data-i18n-aria="settings.open_aria" aria-label="Settings" title="Settings">⚙</button></header>
+<div id="config" role="dialog" aria-labelledby="cfg-titulo" hidden><p id="cfg-titulo" data-i18n="settings.title">Settings</p>
+<label><span id="cfg-rotulo">Language</span> <select id="cfg-idioma"></select></label>
+<button id="cfg-fechar" data-i18n="settings.close">Close</button></div>
+<div id="atualizacao" role="alertdialog" aria-labelledby="atu-texto" hidden><p id="atu-texto"></p><p id="atu-mudou"></p><button id="atu-sim" data-i18n="update.update_button">Update</button><button id="atu-nao" data-i18n="update.not_now">Not now</button></div>
+<button id="colar" data-i18n="panel.paste">PASTE</button>
+<label><span data-i18n="panel.duration_label">Image duration:</span>
+<select id="duracao"><option value="2">2 s<option value="3" selected>3 s<option value="5">5 s<option value="10">10 s<option value="">other</select>
+<input id="outra" type="number" min="1" max="600" step="1" value="4" data-i18n-aria="panel.seconds_aria" aria-label="Seconds" hidden></label>
+<p id="canal" role="status" hidden></p>
+<div id="pergunta" role="alertdialog" aria-labelledby="texto" hidden><p id="texto"></p><button id="sim"></button><button id="nao" data-i18n="panel.cancel">Cancel</button></div>
+<pre id="saida" aria-live="polite"></pre>
+<button id="liberar" data-i18n="panel.release" hidden>Release the panel</button>
+<div id="relatos" hidden><p id="rel-resumo"></p><textarea id="rel-texto" readonly rows="4" data-i18n-aria="reports.report_aria" aria-label="Report"></textarea>
+<button id="rel-enviar" data-i18n="reports.send_now">Send now</button><button id="rel-copiar" data-i18n="reports.copy">Copy report</button><button id="rel-fechar" data-i18n="reports.close">Close</button>
+<label><input type="checkbox" id="rel-auto"> <span data-i18n="reports.auto_label">Send problems to the author automatically</span></label></div>
+<small id="rodape"><span id="versao"></span><button id="atu-procurar" data-i18n="update.check_link">check for a new version</button><button id="rel-abrir" data-i18n="reports.open_link">problems</button></small>
+<script src="arquivos.js"></script>
+<script src="conexao.js"></script>
+<script src="languages.js"></script>
+<script src="i18n.js"></script>
+<script src="mensagens.js"></script>
+<script src="relatos.js"></script>
+<script src="atualizar.js"></script>
+<script src="main.js"></script>
+</html>

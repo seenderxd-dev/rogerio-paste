@@ -1,0 +1,284 @@
+// Roda dentro do Premiere ou do After Effects (ExtendScript = JavaScript de 1999: sem JSON, sem indexOf em lista).
+// PROIBIDO condição curta dentro de outra (a ? b : c ? d : e): o ExtendScript avalia na ordem errada, sem avisar.
+$.clipboardPaste = (function () {
+    var TICKS = 254016000000, PASTA = "Relic Paste";
+    var feitas = {};
+
+    function texto(s) {
+        s = String(s);
+        var r = '"', i, c, h;
+        for (i = 0; i < s.length; i++) {
+            c = s.charCodeAt(i);
+            if (c === 34 || c === 92) r += "\\" + s.charAt(i);
+            else if (c < 32 || c > 126) { h = c.toString(16); while (h.length < 4) h = "0" + h; r += "\\u" + h; }
+            else r += s.charAt(i);
+        }
+        return r + '"';
+    }
+
+    function json(v) {
+        var p = [], k;
+        if (v === null || v === undefined) return "null";
+        if (typeof v === "number") return isFinite(v) ? String(v) : "null";
+        if (typeof v === "boolean") return String(v);
+        if (v instanceof Array) {
+            for (k = 0; k < v.length; k++) p.push(json(v[k]));
+            return "[" + p.join(",") + "]";
+        }
+        if (typeof v === "object") {
+            for (k in v) if (v.hasOwnProperty(k)) p.push(texto(k) + ":" + json(v[k]));
+            return "{" + p.join(",") + "}";
+        }
+        return texto(v);
+    }
+
+    function falha(codigo) { return { codigoCP: codigo }; }
+
+    function responder(f) {
+        return function (a) {
+            try { return json({ ok: true, codigo: "ok", dados: f(a) }); }
+            // Só o tipo, o número e a linha: a frase do erro do ExtendScript pode trazer caminho (/c/Users/..., ~/...) e nome de arquivo.
+            catch (e) { return json({ ok: false, codigo: e.codigoCP || "erro_premiere", detalhe: e.codigoCP ? null : (e.name || "Error") + " #" + e.number + " linha " + e.line }); }
+        };
+    }
+
+    // true, false ou null (não deu para saber). Função fora do guia da Adobe: null nunca vale como "livre".
+    function travada(faixa) {
+        var v;
+        try { v = faixa.isLocked(); } catch (e) { return null; }
+        if (v === true || v === 1) return true;
+        if (v === false || v === 0) return false;
+        return null;
+    }
+
+    function sequencia() {
+        if (!app.project) throw falha("sem_projeto");
+        var s = app.project.activeSequence;
+        if (!s) throw falha("sem_sequencia");
+        return s;
+    }
+
+    function estado() {
+        var s = sequencia(), f = [], i;
+        for (i = 0; i < s.videoTracks.numTracks; i++)
+            f.push({ travada: travada(s.videoTracks[i]), clipes: s.videoTracks[i].clips.numItems });
+        return {
+            premiere: app.version, projeto: app.project.name, caminho: app.project.path, projetoId: app.project.documentID,
+            sequenciaId: s.sequenceID, sequencia: s.name, ticksPorQuadro: s.timebase,
+            largura: s.frameSizeHorizontal, altura: s.frameSizeVertical, agulha: s.getPlayerPosition().ticks, faixas: f
+        };
+    }
+
+    function colocar(faixa, item, ticks) {
+        var t = new Time();
+        t.ticks = String(ticks);
+        faixa.overwriteClip(item, t);
+    }
+
+    function linha(tipo, i, c) {
+        return [tipo + (i + 1), c.nodeId, c.start.ticks, c.end.ticks, c.inPoint.ticks, c.outPoint.ticks, c.name].join("|");
+    }
+
+    function cadaFaixa(s, f) {
+        var i;
+        for (i = 0; i < s.videoTracks.numTracks; i++) f(s.videoTracks[i], "V", i);
+        for (i = 0; i < s.audioTracks.numTracks; i++) f(s.audioTracks[i], "A", i);
+    }
+
+    // Os clipes vêm em ordem de tempo: busca ao meio o primeiro que termina depois de "ini".
+    function primeiro(clips, ini) {
+        var a = 0, b = clips.numItems, m;
+        while (a < b) {
+            m = Math.floor((a + b) / 2);
+            if (Number(clips[m].end.ticks) > ini) b = m; else a = m + 1;
+        }
+        return a;
+    }
+
+    // O que basta para provar que nada mais mudou: quantos clipes há em cada faixa, os vizinhos do ponto e o último.
+    // Empurrar mudaria o último; substituir mudaria a quantidade ou um vizinho.
+    function vizinhos(s, ini, raio) {
+        var r = { total: [], clipes: {} };
+        cadaFaixa(s, function (f, tipo, i) {
+            var cl = f.clips, n = cl.numItems, p = primeiro(cl, ini), j;
+            r.total.push(n);
+            for (j = Math.max(0, p - raio); j < Math.min(n, p + raio); j++) r.clipes[linha(tipo, i, cl[j])] = true;
+            if (n) r.clipes[linha(tipo, i, cl[n - 1])] = true;
+        });
+        return r;
+    }
+
+    function cruza(clips, ini, fim) {
+        var p = primeiro(clips, ini);
+        return p < clips.numItems && Number(clips[p].start.ticks) < fim;
+    }
+
+    // Da V1 para cima. Serve só se a trava foi lida como aberta e não há clipe nem transição em nenhum momento.
+    function faixaLivre(s, ini, fim) {
+        for (var i = 0; i < s.videoTracks.numTracks; i++) {
+            var f = s.videoTracks[i];
+            if (travada(f) === false && !cruza(f.clips, ini, fim) && !cruza(f.transitions, ini, fim)) return i;
+        }
+        return -1;
+    }
+
+    function pasta() {
+        var r = app.project.rootItem, i;
+        for (i = 0; i < r.children.numItems; i++)
+            if (r.children[i].name === PASTA && r.children[i].type === 2) return r.children[i];
+        return r.createBin(PASTA);
+    }
+
+    function importar(caminho) {
+        var itens = app.project.rootItem.findItemsMatchingMediaPath(caminho, 1);
+        if (!itens || !itens.length) {
+            app.project.importFiles([caminho], true, pasta(), false);
+            itens = app.project.rootItem.findItemsMatchingMediaPath(caminho, 1);
+        }
+        if (!itens || !itens.length) throw falha("importacao_falhou");
+        return itens[0];
+    }
+
+    function colar(p) {
+        var s = sequencia(), tpq = Number(s.timebase), ini = Number(p.ticks), i, j;
+        if (app.project.documentID !== p.projetoId) throw falha("projeto_mudou");
+        if (s.sequenceID !== p.sequenciaId) throw falha("sequencia_mudou");
+        // Arredonda para cima: no máximo exige um quadro livre a mais do que vai usar.
+        var quadros = Math.max(1, Math.ceil(p.segundos * TICKS / tpq - 0.001)), fim = ini + quadros * tpq;
+        if (faixaLivre(s, ini, fim) < 0) throw falha("sem_faixa_livre"); // antes de importar qualquer coisa
+
+        var item = importar(p.caminho);
+        if (!p.animado) {
+            item.setInPoint(0, 4);
+            item.setOutPoint(p.segundos, 4);
+        }
+        var dura = item.getOutPoint().seconds - item.getInPoint().seconds;
+        // Se o Premiere ignorar a duração, a imagem entraria maior e cobriria o clipe seguinte.
+        // Daqui em diante o item já está no bin: as mensagens dizem isso (nada entra na timeline).
+        if (!p.animado && Math.abs(dura - p.segundos) > 0.041) throw falha("duracao_ignorada");
+        // Vídeo tem a duração que o Premiere enxerga: se for maior que a medida por nós, o espaço é conferido de novo com ela.
+        if (dura > p.segundos) fim = ini + Math.max(quadros, Math.ceil(dura * TICKS / tpq - 0.001)) * tpq;
+
+        var n = faixaLivre(s, ini, fim), antes = vizinhos(s, ini, 3);
+        if (n < 0) throw falha("sem_faixa_livre_no_bin");
+        colocar(s.videoTracks[n], item, ini);
+        try { return conferirColagem(s, n, ini, fim, tpq, antes); }
+        // O clipe já pode estar na timeline: nunca "tente de novo", e sim "confira".
+        catch (e) { if (e.codigoCP) throw e; throw falha("erro_depois_de_colar"); }
+    }
+
+    function conferirColagem(s, n, ini, fim, tpq, antes) {
+        var depois, c, k, i, j, coberto = false;
+        depois = vizinhos(s, ini, 5);
+        for (k in antes.clipes) if (antes.clipes.hasOwnProperty(k) && !depois.clipes[k]) throw falha("outro_clipe_mudou");
+        for (i = 0; i < antes.total.length; i++) {
+            j = antes.total[i];
+            if (i === n) j++;
+            if (depois.total[i] !== j) throw falha("conferencia_falhou");
+        }
+        k = s.videoTracks[n].clips;
+        c = k[primeiro(k, ini)];
+        if (Number(c.start.ticks) !== ini || Number(c.end.ticks) > fim) throw falha("conferencia_falhou");
+
+        for (i = n + 1; i < s.videoTracks.numTracks; i++) if (cruza(s.videoTracks[i].clips, ini, fim)) coberto = true;
+        return { faixa: n + 1, clipe: c.nodeId, quadros: Math.round((Number(c.end.ticks) - ini) / tpq), coberto: coberto };
+    }
+
+    // ---- After Effects: o mesmo painel e o mesmo formato de pedido e resposta. "sequencia" = composição, "faixa" = camada.
+    // O tempo vai em ticks do Premiere (254016000000 por segundo), que medem exato 23,976, 24, 25, 29,97, 30, 60...
+    var NO_AFTER = typeof BridgeTalk !== "undefined" && BridgeTalk.appName === "aftereffects";
+
+    function compAtiva() {
+        if (!app.project) throw falha("sem_projeto");
+        var c = app.project.activeItem;
+        if (!(c instanceof CompItem)) throw falha("sem_sequencia");
+        return c;
+    }
+
+    function arquivoDoProjeto() { return app.project.file ? app.project.file.fsName : ""; }
+
+    function estadoAE() {
+        var c = compAtiva(), f = app.project.file;
+        return {
+            premiere: String(app.version).split("x")[0], projeto: f ? f.displayName : "", caminho: arquivoDoProjeto(), projetoId: arquivoDoProjeto(),
+            sequenciaId: c.id, sequencia: c.name, ticksPorQuadro: Math.round(c.frameDuration * TICKS),
+            largura: c.width, altura: c.height, agulha: Math.round(c.time * TICKS), faixas: []
+        };
+    }
+
+    function pastaAE() {
+        var raiz = app.project.rootFolder, i;
+        for (i = 1; i <= raiz.numItems; i++) if (raiz.item(i) instanceof FolderItem && raiz.item(i).name === PASTA) return raiz.item(i);
+        return app.project.items.addFolder(PASTA);
+    }
+
+    // O mesmo arquivo colado de novo reaproveita o item que já está no projeto (como o Premiere).
+    function importarAE(caminho) {
+        var arq = new File(caminho), i, it, io;
+        for (i = 1; i <= app.project.numItems; i++) {
+            it = app.project.item(i);
+            if (it instanceof FootageItem && it.file && it.file.fsName === arq.fsName) return it;
+        }
+        io = new ImportOptions(arq);
+        io.sequence = false; // "colado_..._2.png" não é sequência de imagens
+        try { it = app.project.importFile(io); } catch (e) { throw falha("importacao_falhou"); }
+        if (!it) throw falha("importacao_falhou");
+        it.parentFolder = pastaAE();
+        return it;
+    }
+
+    // Camada nova no topo da comp (ou logo acima da camada selecionada, como o Ctrl+V do After), começando na agulha.
+    // Tudo num grupo de desfazer: um Ctrl+Z tira a camada e o item importado.
+    function colarAE(p) {
+        var c = compAtiva(), ini = Number(p.ticks) / TICKS, meio = c.frameDuration / 2, item, l, sel, antes;
+        if (arquivoDoProjeto() !== p.projetoId) throw falha("projeto_mudou");
+        if (c.id !== p.sequenciaId) throw falha("sequencia_mudou");
+        app.beginUndoGroup("Relic Paste");
+        try {
+            item = importarAE(p.caminho);
+            sel = c.selectedLayers.length ? c.selectedLayers[0] : null;
+            antes = c.numLayers;
+            l = c.layers.add(item);
+            try {
+                if (sel) l.moveBefore(sel);
+                l.startTime = ini;
+                if (!p.animado) l.outPoint = ini + p.segundos;
+                if (c.numLayers !== antes + 1 || l.source.id !== item.id || Math.abs(l.inPoint - ini) > meio ||
+                    (!p.animado && Math.abs(l.outPoint - ini - p.segundos) > meio)) throw falha("conferencia_falhou");
+                return { faixa: l.index, clipe: l.index, quadros: Math.round((l.outPoint - l.inPoint) / c.frameDuration), coberto: false };
+            }
+            // A camada já está na comp: nunca "tente de novo", e sim "confira".
+            catch (e) { if (e.codigoCP) throw e; throw falha("erro_depois_de_colar"); }
+        } finally { app.endUndoGroup(); }
+    }
+
+    // O mesmo pedido nunca cola duas vezes: a segunda chamada só devolve o resultado da primeira.
+    function colarUmaVez(p) {
+        if (!feitas[p.id]) feitas[p.id] = NO_AFTER ? colarAE(p) : colar(p);
+        return feitas[p.id];
+    }
+
+    // Cada pedido do painel tem um número e roda no máximo uma vez.
+    var respostas = {}, fila = [], funcoes = { estado: responder(NO_AFTER ? estadoAE : estado), colar: responder(colarUmaVez) };
+    function guardar(id, r) {
+        respostas[id] = r;
+        fila.push(id);
+        if (fila.length > 50) delete respostas[fila.shift()];
+        return r;
+    }
+    function chamar(id, funcao, arg) {
+        if (respostas[id]) return respostas[id];
+        if (!funcoes.hasOwnProperty(funcao)) return guardar(id, json({ ok: false, codigo: "funcao_desconhecida" }));
+        return guardar(id, funcoes[funcao](arg));
+    }
+    function conferir(id) {
+        return respostas[id] || guardar(id, json({ ok: false, codigo: "premiere_nao_executou" }));
+    }
+
+    // "publicar" só é usado pelas ferramentas de teste (pasta dev), que não vão no pacote público.
+    return {
+        chamar: chamar, conferir: conferir,
+        publicar: function (nome, f) { funcoes[nome] = responder(f); },
+        interno: { responder: responder, falha: falha, sequencia: sequencia, colar: colarUmaVez, colocar: colocar, importar: importar, linha: linha, cadaFaixa: cadaFaixa }
+    };
+})();

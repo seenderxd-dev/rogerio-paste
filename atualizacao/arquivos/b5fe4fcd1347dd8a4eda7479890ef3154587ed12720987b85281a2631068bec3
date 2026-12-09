@@ -1,0 +1,154 @@
+// Problemas do dia a dia, para o autor descobrir o que mais dá errado no computador de quem usa.
+// Todo problema (inclusive os que a pessoa nem vê: erro inesperado do painel, do Premiere ou do ajudante) fica guardado
+// em relatos-pendentes.jsonl e serve para duas coisas:
+//  1) "problemas", no rodapé: a pessoa vê o resumo e copia o relatório para mandar ao autor;
+//  2) envio automático (ligado por padrão no teste com amigos; desliga na mesma tela): vão sozinhos pelo ajudante,
+//     a cada 6 horas no máximo, para o destino gravado nele (Relatos.cs). Sem destino ou sem internet: ficam guardados.
+// Vai só: código, operação, tempo, versões (painel, Premiere, Windows), um número aleatório da instalação e o tipo técnico
+// do erro sem caminhos (limparDetalhe). Nunca nome de projeto, caminho, endereço ou o que foi copiado.
+var RELATOS = path.join(DADOS, "relatos-pendentes.jsonl");
+var MAX_RELATOS = 300, LOTE = 100, INTERVALO_ENVIO = 6 * 36e5, PRAZO_RELATAR = 40000, JANELA_RELATORIO = 30 * DIA;
+var versaoPremiere = "";
+function versaoNoDisco() {
+  try { return (/ExtensionBundleVersion="([^"]+)"/.exec(fs.readFileSync(path.join(RAIZ, "CSXS", "manifest.xml"), "utf8")) || ["", "?"])[1]; }
+  catch (e) { return "?"; }
+}
+var VERSAO_PAINEL = versaoNoDisco();
+
+function idInstalacao() {
+  var id = localStorage.getItem("relatos-id");
+  if (!/^[0-9a-f]{8}$/.test(id || "")) { id = require("crypto").randomBytes(4).toString("hex"); localStorage.setItem("relatos-id", id); }
+  return id;
+}
+
+function ambiente() {
+  return { id: idInstalacao(), versao: VERSAO_PAINEL, premiere: (NO_AFTER ? "AE " : "") + (versaoPremiere || "?"), windows: require("os").release() };
+}
+
+function lerRelatos() {
+  try { return fs.readFileSync(RELATOS, "utf8").split("\n").filter(Boolean); } catch (e) { return []; }
+}
+
+// Chamado pelo registrar() para todo resultado que não é "ok". Nunca chama o registrar (não entra em laço).
+function relatar(linha) {
+  var r = Object.assign(ambiente(), { quando: linha.quando, operacao: linha.operacao, codigo: linha.codigo, ms: linha.ms, detalhe: linha.detalhe });
+  try {
+    var linhas = lerRelatos();
+    if (linhas.length >= MAX_RELATOS) fs.writeFileSync(RELATOS, linhas.slice(linhas.length - MAX_RELATOS + 1).join("\n") + "\n"); // sai o mais velho
+    fs.appendFileSync(RELATOS, JSON.stringify(r) + "\n");
+  } catch (e) { console.warn("relatos", e.code); }
+}
+
+// Erros que escapam de tudo (bug do próprio painel): também viram relato.
+if (window.addEventListener) {
+  window.addEventListener("error", function (ev) {
+    registrar({ operacao: "erro_js", codigo: "erro_no_painel", detalhe: (ev.message || "") + " @" + path.basename(ev.filename || "") + ":" + ev.lineno });
+  });
+  window.addEventListener("unhandledrejection", function (ev) {
+    var r = ev.reason;
+    registrar({ operacao: "promessa", codigo: (r && r.codigo) || "erro_no_painel", detalhe: r && (r.detalhe || (r.name + ": " + r.message)) });
+  });
+}
+
+// Linhas do registro local (este e o anterior) desde um momento.
+function registroDesde(desde) {
+  var linhas = [];
+  [REGISTRO + ".1", REGISTRO].forEach(function (f) {
+    try { fs.readFileSync(f, "utf8").split("\n").forEach(function (l) { try { var j = JSON.parse(l); if (Date.parse(j.quando) > desde) linhas.push(j); } catch (e) {} }); }
+    catch (e) {}
+  });
+  return linhas;
+}
+
+// Quantas operações deram certo e errado por tipo (para saber a proporção, não só os erros).
+function contagem(desde) {
+  var c = {};
+  registroDesde(desde).forEach(function (j) {
+    if (!/^(colar|navegador|atualizar)$/.test(j.operacao)) return;
+    var o = c[j.operacao] || (c[j.operacao] = { ok: 0, erro: 0 });
+    if (j.codigo === "ok") o.ok++; else o.erro++;
+  });
+  return c;
+}
+
+// Um envio por vez: dois juntos mandariam o mesmo lote e cada um cortaria o arquivo, apagando relatos que nao sairam.
+var enviando = null;
+function enviarRelatos(forcar) {
+  if (!enviando) enviando = enviarAgora(forcar).finally(function () { enviando = null; });
+  return enviando;
+}
+
+async function enviarAgora(forcar) {
+  if (localStorage.getItem("relatos-auto") === "nao") return "desligado";
+  if (forcar !== true && Date.now() - Number(localStorage.getItem("relatos-envio") || 0) < INTERVALO_ENVIO) return "cedo";
+  var desde = Number(localStorage.getItem("relatos-resumo") || 0), agora = Date.now();
+  var lote = lerRelatos().slice(0, LOTE), resumo = Object.assign(ambiente(), { tipo: "resumo", desde: new Date(desde).toISOString(), ate: new Date(agora).toISOString(), operacoes: contagem(desde) });
+  if (!lote.length && !Object.keys(resumo.operacoes).length) return "nada";
+  localStorage.setItem("relatos-envio", String(agora));
+  try { await ajudante({ comando: "relatar", pasta: TMP, texto: lote.concat([JSON.stringify(resumo)]).join("\n") + "\n" }, PRAZO_RELATAR); }
+  catch (e) {
+    // Ficam guardados (falha de envio não vira relato). Sem internet: nova tentativa em 30 min, não em 6 h.
+    if (e.codigo !== "relatos_desligado") localStorage.setItem("relatos-envio", String(agora - INTERVALO_ENVIO + 30 * 6e4));
+    console.warn("relatos", e.codigo);
+    return e.codigo;
+  }
+  try { var resto = lerRelatos().slice(lote.length); fs.writeFileSync(RELATOS, resto.length ? resto.join("\n") + "\n" : ""); } // só o que foi enviado sai
+  catch (e) { console.warn("relatos", e.code); }
+  localStorage.setItem("relatos-resumo", String(agora));
+  return "enviado";
+}
+setInterval(function () { enviarRelatos(); }, INTERVALO_ENVIO);
+
+// ---------- tela "problemas" ----------
+
+// Texto para mandar ao autor: um resumo que a pessoa entende e, embaixo, as linhas técnicas (uma por problema).
+function textoRelatorio() {
+  var desde = Date.now() - JANELA_RELATORIO, a = ambiente(), linhas = registroDesde(desde), porCodigo = {}, ok = 0, problemas = [];
+  linhas.forEach(function (j) {
+    if (j.codigo === "ok") { if (/^(colar|navegador)$/.test(j.operacao)) ok++; return; }
+    if (!j.codigo) return;
+    var p = porCodigo[j.codigo] || (porCodigo[j.codigo] = { vezes: 0, ultima: "" });
+    p.vezes++; p.ultima = j.quando;
+    problemas.push(JSON.stringify({ id: a.id, versao: a.versao, premiere: a.premiere, windows: a.windows, quando: j.quando, operacao: j.operacao, codigo: j.codigo, ms: j.ms, detalhe: j.detalhe }));
+  });
+  var codigos = Object.keys(porCodigo).sort(function (x, y) { return porCodigo[y].vezes - porCodigo[x].vezes; });
+  return t("reports.header", { version: a.versao, premiere: String(a.premiere).replace(/^AE /, ""), windows: a.windows, id: a.id }) + "\n" +
+    t("reports.summary", { ok: ok, problems: problemas.length }) + "\n" +
+    (codigos.length ? codigos.map(function (c) { return t("reports.item", { message: explicar({ codigo: c }), code: c, count: porCodigo[c].vezes, when: porCodigo[c].ultima.slice(0, 16).replace("T", " ") }); }).join("\n") + "\n" : t("reports.none") + "\n") +
+    SEPARADOR + t("reports.technical") + "\n" + problemas.slice(-LOTE).join("\n") + "\n";
+}
+
+var SEPARADOR = "\u2063"; // invisível: separa o resumo das linhas técnicas em qualquer idioma
+function abrirRelatos() {
+  var r = textoRelatorio();
+  document.getElementById("rel-resumo").textContent = r.split("\n" + SEPARADOR)[0];
+  document.getElementById("rel-texto").value = r;
+  document.getElementById("rel-auto").checked = localStorage.getItem("relatos-auto") !== "nao";
+  document.getElementById("relatos").hidden = false;
+}
+
+document.getElementById("rel-abrir").onclick = function () { if (!operacao) abrirRelatos(); };
+aoTrocarIdioma.push(function () { if (!document.getElementById("relatos").hidden) abrirRelatos(); });
+document.getElementById("rel-fechar").onclick = function () { document.getElementById("relatos").hidden = true; };
+document.getElementById("rel-auto").onchange = function () {
+  localStorage.setItem("relatos-auto", this.checked ? "sim" : "nao");
+  var ligado = this.checked;
+  mostrar(function () { return t(ligado ? "reports.auto_on" : "reports.auto_off"); });
+};
+document.getElementById("rel-enviar").onclick = async function () {
+  if (operacao) return;
+  mostrar(function () { return t("reports.sending"); });
+  var r = await enviarRelatos(true);
+  mostrar(function () {
+    return r === "enviado" ? t("reports.sent") : r === "nada" ? t("reports.nothing") : r === "desligado" ? t("reports.disabled") : explicar({ codigo: r });
+  });
+  abrirRelatos();
+};
+
+document.getElementById("rel-copiar").onclick = function () {
+  var c = document.getElementById("rel-texto");
+  c.select();
+  var foi = false;
+  try { foi = document.execCommand("copy"); } catch (e) {}
+  mostrar(function () { return t(foi ? "reports.copied" : "reports.copy_failed"); });
+};

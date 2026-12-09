@@ -1,0 +1,45 @@
+// The languages of Relic Paste and how a system language maps to them. SOURCE OF TRUTH.
+// Copied unchanged to painel\ and extensao\ by locales\i18n.js (gerar). Works as a plain script (panel <script>,
+// Chrome importScripts) and as a Node module (build and tests). Adding a language: one line here + one locales\<code>.json.
+var LANGUAGES = {
+  base: "en-US",          // official source and universal fallback
+  app: "Relic Paste",     // product name: the {app} placeholder
+  bin: "Relic Paste",     // name of the Premiere bin and project folder the panel creates (host.jsx PASTA, main.js): an identifier, never translated
+  list: [
+    // match: system language tags that pick this language ("pt" = any pt-*). Traditional Chinese (zh-TW/HK/MO, zh-Hant) matches
+    // nothing on purpose: it falls back to English, like the Inno Setup installer does.
+    { code: "en-US", name: "English",            match: ["en"],                        chrome: ["en"],             inno: "en", isl: "compiler:Default.isl" },
+    { code: "pt-BR", name: "Português (Brasil)", match: ["pt"],                        chrome: ["pt_BR", "pt_PT"], inno: "pt", isl: "compiler:Languages\\BrazilianPortuguese.isl" },
+    { code: "es-ES", name: "Español",            match: ["es"],                        chrome: ["es"],             inno: "es", isl: "compiler:Languages\\Spanish.isl" },
+    { code: "de-DE", name: "Deutsch",            match: ["de"],                        chrome: ["de"],             inno: "de", isl: "compiler:Languages\\German.isl" },
+    { code: "fr-FR", name: "Français",           match: ["fr"],                        chrome: ["fr"],             inno: "fr", isl: "compiler:Languages\\French.isl" },
+    { code: "ja-JP", name: "日本語",              match: ["ja"],                        chrome: ["ja"],             inno: "ja", isl: "compiler:Languages\\Japanese.isl" },
+    { code: "zh-CN", name: "简体中文",            match: ["zh-cn", "zh-sg", "zh-hans"], chrome: ["zh_CN"],          inno: "zh", isl: "idiomas\\ChineseSimplified.isl" }
+  ]
+};
+
+// "pt-PT" -> "pt-BR", "es-419" -> "es-ES", "zh-TW" -> null, "ko-KR" -> null. null means: use the base language.
+function matchLanguage(tag) {
+  var t = String(tag || "").toLowerCase().replace(/_/g, "-");
+  for (var i = 0; i < LANGUAGES.list.length; i++)
+    for (var j = 0; j < LANGUAGES.list[i].match.length; j++) {
+      var m = LANGUAGES.list[i].match[j];
+      if (t === m || t.indexOf(m + "-") === 0) return LANGUAGES.list[i].code;
+    }
+  return null;
+}
+
+function isLanguage(code) {
+  for (var i = 0; i < LANGUAGES.list.length; i++) if (LANGUAGES.list[i].code === code) return true;
+  return false;
+}
+
+// "{version}" -> value. {app} and {bin} are always known. An unknown placeholder stays visible (the checker reports it).
+function fill(text, vars) {
+  return String(text).replace(/\{(\w+)\}/g, function (all, k) {
+    if (vars && vars[k] !== undefined && vars[k] !== null) return String(vars[k]);
+    return k === "app" ? LANGUAGES.app : k === "bin" ? LANGUAGES.bin : all;
+  });
+}
+
+if (typeof module === "object" && module.exports) module.exports = { LANGUAGES: LANGUAGES, matchLanguage: matchLanguage, isLanguage: isLanguage, fill: fill };

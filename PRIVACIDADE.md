@@ -1,21 +1,21 @@
-# Privacidade do Rogério Paste (versão provisória do teste fechado)
+# Privacidade do Relic Paste (versão provisória do teste fechado)
 
-Versão de 5 de dezembro de 2026, para a versão 0.7.2.
+Versão de 9 de dezembro de 2026, para a versão 0.8.0. O programa antes se chamava Rogério Paste.
 
-**Esta é uma política provisória.** Hoje o Rogério Paste é usado só pelo autor (Matheus) e por um grupo pequeno de amigos, num teste fechado. Ainda há pontos de privacidade, conformidade e documentação a revisar antes de qualquer distribuição pública. Antes disso, o programa vai passar por uma nova auditoria e este texto vai ser reescrito. Este documento não afirma que o Rogério Paste cumpre a LGPD nem qualquer outra lei. Ele descreve o que o programa faz hoje.
+**Esta é uma política provisória.** Hoje o Relic Paste é usado só pelo autor (Matheus) e por um grupo pequeno de amigos, num teste fechado. Ainda há pontos de privacidade, conformidade e documentação a revisar antes de qualquer distribuição pública. Antes disso, o programa vai passar por uma nova auditoria e este texto vai ser reescrito. Este documento não afirma que o Relic Paste cumpre a LGPD nem qualquer outra lei. Ele descreve o que o programa faz hoje.
 
-## O que é o Rogério Paste
+## O que é o Relic Paste
 
-Um painel para o Adobe Premiere Pro que cola na timeline o que você copiou. Ele tem três partes, todas no seu computador:
-- o painel, dentro do Premiere;
+Um painel para o Adobe Premiere Pro e o After Effects que cola o que você copiou (na timeline do Premiere, ou como camada nova no After). Ele tem três partes, todas no seu computador:
+- o painel, dentro do Premiere ou do After;
 - um programa auxiliar (o "ajudante");
 - uma extensão do Google Chrome, opcional.
 
 ## O que ele usa só no seu computador (não vai para o autor)
 
-- **A área de transferência**, quando você clica em PASTE: a imagem, o arquivo ou o endereço que você copiou. A imagem é gravada numa pasta ao lado do seu projeto do Premiere e colocada na timeline. Os arquivos provisórios são apagados depois de usar, ou em até 1 dia.
+- **A área de transferência**, quando você clica em PASTE: a imagem, o arquivo ou o endereço que você copiou. A imagem é gravada numa pasta ao lado do seu projeto e colocada na timeline ou na composição. Os arquivos provisórios são apagados depois de usar, ou em até 1 dia.
 - **O nome do programa de onde a imagem foi copiada** (por exemplo, "chrome" ou "discord"). Serve só para decidir se o painel pergunta antes de buscar o original na internet. Não é guardado nem enviado.
-- **Extensão do Chrome:** quando você clica com o botão direito numa imagem ou vídeo e escolhe "Jogar no Premiere", ela recebe **só o endereço (URL) dessa imagem ou vídeo**. Ela entrega esse endereço ao ajudante no seu próprio computador, e o ajudante passa para o painel. A extensão não lê as páginas que você visita e não manda nada para a internet.
+- **Extensão do Chrome:** quando você clica com o botão direito numa imagem ou vídeo e escolhe "Jogar no Premiere/After", ela recebe **só o endereço (URL) dessa imagem ou vídeo**. Ela entrega esse endereço ao ajudante no seu próprio computador, e o ajudante passa para o painel. A extensão não lê as páginas que você visita e não manda nada para a internet.
 
 ## Conexões que ele faz com a internet
 
@@ -29,7 +29,7 @@ Um painel para o Adobe Premiere Pro que cola na timeline o que você copiou. Ele
 Quando alguma operação dá errado, o painel grava em `%LOCALAPPDATA%\ClipboardPaste`:
 - o código do problema (por exemplo, `conversao_falhou`) e a operação (colar, Chrome, atualizar);
 - a data e a hora, e quanto tempo a operação levou;
-- as versões do Rogério Paste, do Premiere e do Windows;
+- as versões do Relic Paste, do Premiere ou do After e do Windows;
 - um detalhe técnico do erro: o tipo do erro e onde ele aconteceu no programa. Antes de gravar, o painel troca por marcadores (`<caminho>`, `<arquivo>`, `<endereço>`, `<email>`, `<usuário>`) os caminhos de pasta, os nomes de arquivo de mídia e de projeto, os endereços de site, os e-mails e o seu nome de usuário do Windows. **Limitação:** essa troca procura padrões conhecidos e pode deixar passar parte de algum texto. Por exemplo, num nome de arquivo com espaços, as primeiras palavras podem ficar;
 - **um número desta instalação**: 8 letras e números, sorteado na primeira vez. Ele não contém o seu nome nem dados do computador. Mas **é sempre o mesmo** enquanto o painel estiver instalado, então junta os relatórios do mesmo computador ao longo do tempo. Por isso os relatórios **não são anônimos**: são identificados por esse número. Ele aparece na tela "problemas".
 
@@ -62,9 +62,9 @@ Para o autor descobrir o que mais dá errado nos computadores do teste e corrigi
 
 ## Como pedir informações ou exclusão
 
-Fale com o Matheus, o autor, pelo mesmo canal em que você recebeu o Rogério Paste. Informe o número da instalação, que aparece na tela "problemas". Ele pode dizer o que está guardado desse número e apagar.
+Fale com o Matheus, o autor, pelo mesmo canal em que você recebeu o Relic Paste. Informe o número da instalação, que aparece na tela "problemas". Ele pode dizer o que está guardado desse número e apagar.
 
-Para apagar o que está no seu computador: desinstale pelo Windows (Configurações > Aplicativos > Rogério Paste). O desinstalador pergunta se apaga também os registros locais.
+Para apagar o que está no seu computador: desinstale pelo Windows (Configurações > Aplicativos > Relic Paste). O desinstalador pergunta se apaga também os registros locais.
 
 ## Limitações conhecidas desta fase
 

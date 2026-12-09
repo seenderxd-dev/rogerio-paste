@@ -1,0 +1,41 @@
+{
+ "appName": {
+  "message": "Relic Paste"
+ },
+ "appDesc": {
+  "message": "右键点击图片或 GIF，它就会进入 Premiere 或 After Effects。"
+ },
+ "chrome_description": {
+  "message": "右键点击图片或 GIF，它就会进入 Premiere 或 After Effects。"
+ },
+ "chrome_menu": {
+  "message": "发送到 Premiere/After"
+ },
+ "chrome_panel_closed": {
+  "message": "请打开 Premiere/After Effects 和 Relic Paste 面板（窗口 > 扩展），然后重试。"
+ },
+ "chrome_url_blocked": {
+  "message": "此网站隐藏了文件。请打开大图后再从大图尝试。"
+ },
+ "chrome_channel_suspicious": {
+  "message": "有其他程序试图冒充 Relic Paste。未发送任何内容。请关闭并重新打开 Premiere/After Effects；如果问题持续，请重启电脑。"
+ },
+ "chrome_panel_slow": {
+  "message": "Premiere/After Effects 响应时间过长。重试前请先检查时间轴。"
+ },
+ "chrome_panel_bad_reply": {
+  "message": "面板返回了意外的响应。请检查时间轴，如果再次发生，请重新安装 Relic Paste。"
+ },
+ "chrome_parts_mismatch": {
+  "message": "Relic Paste 的各个组件之间无法正常通信。请重新安装该程序。"
+ },
+ "chrome_internal_error": {
+  "message": "Relic Paste 发生意外错误。请重试。"
+ },
+ "chrome_not_responding": {
+  "message": "Premiere/After Effects 中的 Relic Paste 没有响应。请检查它是否已安装，以及面板是否已打开。"
+ },
+ "chrome_unknown": {
+  "message": "出现问题（代码 {code}）。请重试。"
+ }
+}

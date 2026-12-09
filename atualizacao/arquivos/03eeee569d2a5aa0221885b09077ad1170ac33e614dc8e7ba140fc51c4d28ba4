@@ -1,0 +1,49 @@
+// Right-click on an image, GIF or video -> sends only the address to the panel open in Premiere or After Effects.
+// Language: the one chosen in Relic Paste. The helper sends it ("idioma") with each reply, and the panel's own sentence ("texto")
+// already comes in it. Without it (Windows program missing or old): Chrome's language, through chrome.i18n.
+// Texts live in _locales (generated from codigo/locales by i18n.js); languages.js is the shared language list.
+importScripts("languages.js");
+
+// Codes the helper sends straight to Chrome (protocol: never translated) -> text key.
+const AVISOS = {
+  painel_fechado: "panel_closed", endereco_bloqueado: "url_blocked", canal_suspeito: "channel_suspicious", painel_demorou: "panel_slow",
+  painel_resposta_invalida: "panel_bad_reply", pedido_invalido: "parts_mismatch", erro_interno: "internal_error"
+};
+const cache = {};
+
+// Messages of a Relic Paste language, read from this extension's own files. Only codes from the list (nothing from outside becomes
+// a path). null = use Chrome's language.
+function mensagensDe(code) {
+  const l = LANGUAGES.list.find(x => x.code === code);
+  if (!l) return Promise.resolve(null);
+  if (!cache[code]) cache[code] = fetch(chrome.runtime.getURL("_locales/" + l.chrome[0] + "/messages.json")).then(r => r.json()).catch(() => null);
+  return cache[code];
+}
+
+function texto(msgs, chave, vars) {
+  const m = msgs && msgs["chrome_" + chave] ? msgs["chrome_" + chave].message.replace(/\$\$/g, "$") : chrome.i18n.getMessage("chrome_" + chave);
+  return fill(m || chave, vars);
+}
+
+// removeAll antes de criar: numa atualização da extensão o menu antigo ainda existe e o id repetiria.
+chrome.runtime.onInstalled.addListener(() =>
+  chrome.contextMenus.removeAll(() =>
+    chrome.contextMenus.create({ id: "jogar", title: chrome.i18n.getMessage("chrome_menu"), contexts: ["image", "video"] })));
+
+chrome.contextMenus.onClicked.addListener(async info => {
+  let r;
+  try {
+    r = /^https?:/.test(info.srcUrl || "")
+      ? await chrome.runtime.sendNativeMessage("com.rogerio.paste", { endereco: info.srcUrl })
+      : { codigo: "endereco_bloqueado" };
+  } catch (e) { r = { codigo: "sem_resposta" }; }
+  r = r || {};
+  const msgs = await mensagensDe(r.idioma);
+  // The menu follows the panel's language from the first use on (Chrome has no way to ask before a click).
+  if (msgs) chrome.contextMenus.update("jogar", { title: texto(msgs, "menu") }, () => void chrome.runtime.lastError);
+  const t = typeof r.texto === "string" && r.texto ? r.texto
+    : r.codigo === "sem_resposta" ? texto(msgs, "not_responding")
+    : AVISOS[r.codigo] ? texto(msgs, AVISOS[r.codigo])
+    : texto(msgs, "unknown", { code: /^[a-z0-9_]{1,40}$/.test(r.codigo || "") ? r.codigo : "?" }); // never free text from outside
+  chrome.notifications.create({ type: "basic", iconUrl: "icone128.png", title: LANGUAGES.app, message: t });
+});

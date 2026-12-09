@@ -1,0 +1,41 @@
+{
+ "appName": {
+  "message": "Relic Paste"
+ },
+ "appDesc": {
+  "message": "Botão direito numa imagem ou GIF e ela cai no Premiere ou no After Effects."
+ },
+ "chrome_description": {
+  "message": "Botão direito numa imagem ou GIF e ela cai no Premiere ou no After Effects."
+ },
+ "chrome_menu": {
+  "message": "Jogar no Premiere/After"
+ },
+ "chrome_panel_closed": {
+  "message": "Abra o Premiere/After Effects e o painel Relic Paste (Janela > Extensões) e tente de novo."
+ },
+ "chrome_url_blocked": {
+  "message": "Esse site esconde o arquivo. Abra a imagem grande e tente por ela."
+ },
+ "chrome_channel_suspicious": {
+  "message": "Outro programa tentou se passar pelo Relic Paste. Nada foi enviado. Feche e abra o Premiere/After Effects; se continuar, reinicie o computador."
+ },
+ "chrome_panel_slow": {
+  "message": "O Premiere/After Effects demorou demais para responder. Confira a timeline antes de tentar de novo."
+ },
+ "chrome_panel_bad_reply": {
+  "message": "O painel respondeu algo inesperado. Confira a timeline e reinstale o Relic Paste se repetir."
+ },
+ "chrome_parts_mismatch": {
+  "message": "As partes do Relic Paste não se entenderam. Reinstale o programa."
+ },
+ "chrome_internal_error": {
+  "message": "O Relic Paste teve um erro inesperado. Tente de novo."
+ },
+ "chrome_not_responding": {
+  "message": "O Relic Paste do Premiere/After Effects não respondeu. Veja se ele está instalado e se o painel está aberto."
+ },
+ "chrome_unknown": {
+  "message": "Algo deu errado (código {code}). Tente de novo."
+ }
+}

@@ -1,0 +1,64 @@
+// Conversa com o Premiere (ExtendScript) e com o ajudante.
+var spawn = require("child_process").spawn;
+// O mesmo painel roda no Premiere e no After Effects (host.jsx escolhe o lado certo). Sem a resposta do CEP: Premiere.
+var NO_AFTER = (function () { try { return JSON.parse(window.__adobe_cep__.getHostEnvironment()).appName === "AEFT"; } catch (e) { return false; } })();
+var PROGRAMA = NO_AFTER ? "After Effects" : "Premiere";
+
+// Texto JSON é código válido no ExtendScript, desde que só tenha caracteres simples.
+function literal(v) {
+  return JSON.stringify(v).replace(/[^\x20-\x7e]/g, function (c) {
+    return "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4);
+  });
+}
+
+function erro(codigo, detalhe) {
+  var e = new Error(codigo + (detalhe ? ": " + detalhe : ""));
+  e.codigo = codigo;
+  if (detalhe) e.detalhe = String(detalhe); // vai para o registro já limpo de caminhos (arquivos.js: limparDetalhe)
+  return e;
+}
+
+// Demora NÃO é falha: o Premiere continua executando, e quem chamou fica bloqueado até haver certeza.
+// Se a resposta se perder, "conferir" descobre o que houve: devolve o resultado guardado ou cancela o pedido
+// que nunca rodou, para ele não rodar depois. Se nem isso responder, o motor de scripts do Premiere travou.
+function premiere(funcao, arg, aoDemorar) {
+  return new Promise(function (certo, errado) {
+    var id = literal(Date.now().toString(36) + Math.random().toString(36).slice(2)), fim = false, relogios = [];
+    function responder(r) {
+      if (fim) return;
+      fim = true;
+      relogios.forEach(clearTimeout);
+      var j;
+      try { j = JSON.parse(r); } catch (e) { return errado(erro("premiere_resposta_invalida", String(r).slice(0, 80))); }
+      if (j && j.ok === true) certo(j.dados); else errado(erro((j && j.codigo) || "premiere_resposta_invalida", j && j.detalhe));
+    }
+    function avisar(travou) { return function () { if (aoDemorar) aoDemorar(travou); }; }
+    relogios.push(setTimeout(avisar(false), 5000), setTimeout(avisar(true), 180000), setTimeout(function () {
+      window.__adobe_cep__.evalScript("$.clipboardPaste.conferir(" + id + ")", responder);
+    }, 10000));
+    window.__adobe_cep__.evalScript("$.clipboardPaste.chamar(" + id + "," + literal(funcao) + (arg === undefined ? "" : "," + literal(arg)) + ")", responder);
+  });
+}
+
+// Aqui a demora pode virar falha, porque o processo é encerrado de verdade: só responde depois que ele fechou.
+// exe: outro caminho do ajudante (só a cópia que aplica a atualização usa).
+function ajudante(pedido, prazo, exe) {
+  return new Promise(function (certo, errado) {
+    var p = spawn(exe || path.join(RAIZ, "bin", "ajudante.exe"), [], { windowsHide: true }), saida = "", demorou = false;
+    var t = setTimeout(function () { demorou = true; p.kill(); }, prazo || 30000);
+    p.stdout.setEncoding("utf8");
+    p.stdout.on("data", function (d) { saida += d; });
+    p.stdin.on("error", function () {});
+    p.on("error", function (e) { clearTimeout(t); errado(erro("ajudante_nao_abriu", e.code)); });
+    p.on("close", function (saiu) {
+      clearTimeout(t);
+      if (demorou) return errado(erro("ajudante_demorou"));
+      var r;
+      try { r = JSON.parse(saida); } catch (e) { return errado(erro("ajudante_resposta_invalida")); }
+      if (r && r.ok === false && saiu === 1 && r.codigo) return errado(erro(r.codigo, r.detalhe));
+      if (!r || r.ok !== true || saiu !== 0) return errado(erro("ajudante_resposta_invalida"));
+      certo(r);
+    });
+    p.stdin.end(JSON.stringify(pedido));
+  });
+}

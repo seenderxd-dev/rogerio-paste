@@ -1,0 +1,143 @@
+// Versão nova: o ajudante procura e confere a assinatura; o painel só mostra e pergunta.
+// Nada é baixado nem trocado sem o clique em "Atualizar". Sem internet ou sem lugar de publicação: silêncio.
+// Quanto o painel espera o ajudante: sempre mais que o prazo dele (Ajudante.cs: PrazoProcurar, PrazoPreparar, PrazoAplicar).
+var PRAZO_PROCURAR = 60000, PRAZO_PREPARAR = 960000, PRAZO_APLICAR = 150000;
+var INTERVALO_BUSCA = 3 * 36e5, ADIAR = 864e5;
+
+// Versão instalada, lida do manifesto do painel (relatos.js; vale mesmo sem internet).
+function desenharVersao() { document.getElementById("versao").textContent = t("panel.version", { version: VERSAO_PAINEL }); }
+desenharVersao();
+aoTrocarIdioma.push(desenharVersao);
+
+// Depois de atualizar o painel recarrega: o host.jsx novo é carregado agora (o Premiere só faz isso sozinho quando abre).
+var avisoAtualizado = (function () {
+  var f = localStorage.getItem("atualizacao-feita");
+  if (!f) return "";
+  localStorage.removeItem("atualizacao-feita");
+  try { f = JSON.parse(f); } catch (e) { return ""; }
+  window.__adobe_cep__.evalScript("$.evalFile(new File(" + literal(path.join(RAIZ, "host.jsx").replace(/\\/g, "/")) + "))", function () {});
+  registrar({ operacao: "atualizado", codigo: "ok" });
+  return function () { return t("update.updated", { version: f.versao }) + (f.extensao ? "\n" + t("update.reload_chrome") : ""); };
+})();
+
+// Ao abrir: no máximo uma busca a cada 3 horas, calada. "procurar versão nova" (manual): busca na hora e diz o resultado.
+var procurando = false, preparando = false;
+// Resposta de uma busca manual: não apaga a mensagem de uma colagem que está acontecendo.
+function avisarBusca(m) { if (!operacao) mostrar(m); }
+
+async function procurarVersao(manual) {
+  if (procurando) return;
+  procurando = true;
+  try { await procurar(manual); } finally { procurando = false; }
+}
+
+async function procurar(manual) {
+  var oferta;
+  try {
+    if (manual === true || Date.now() - Number(localStorage.getItem("atualizacao-busca") || 0) > INTERVALO_BUSCA) {
+      localStorage.setItem("atualizacao-busca", String(Date.now()));
+      var r = await ajudante({ comando: "procurar", pasta: TMP }, PRAZO_PROCURAR);
+      localStorage.setItem("atualizacao-oferta", r.nova ? JSON.stringify({ numero: r.novoNumero, versao: r.novaVersao, mudou: r.mudou || [] }) : "");
+    }
+    oferta = JSON.parse(localStorage.getItem("atualizacao-oferta") || "null");
+  } catch (e) {
+    registrar({ operacao: "procurar_versao", codigo: (e && e.codigo) || "erro_no_painel" });
+    if (manual === true) avisarBusca(function () { return explicar(e); });
+    return;
+  }
+  if (!oferta) { if (manual === true) avisarBusca(function () { return explicar({ codigo: "atualizacao_nenhuma" }); }); return; }
+  var adiada = (localStorage.getItem("atualizacao-adiada") || "").split(":");
+  if (manual !== true && adiada[0] === String(oferta.numero) && Date.now() < Number(adiada[1])) return; // "Agora não" vale por um dia
+  if (manual === true) avisarBusca(""); // tira o "Procurando...": a resposta é a telinha
+  oferecer(oferta);
+}
+
+document.getElementById("atu-procurar").onclick = function () {
+  if (operacao || procurando) return;
+  mostrar(function () { return t("update.checking"); });
+  procurarVersao(true);
+};
+
+// Notas "o que mudou" do manifesto: "[de-DE] frase" para cada idioma; as sem marca são da versão antiga (compatibilidade).
+// Vale o idioma escolhido, senão o inglês, senão as sem marca.
+function notasNoIdioma(linhas) {
+  var marcadas = {}, livres = [];
+  (linhas || []).forEach(function (l) {
+    var m = /^\[([a-z]{2}-[A-Z]{2})\] (.+)$/.exec(String(l));
+    if (m) (marcadas[m[1]] = marcadas[m[1]] || []).push(m[2]); else livres.push(String(l));
+  });
+  return marcadas[idioma] || marcadas[LANGUAGES.base] || livres;
+}
+
+var ofertaAtual = null;
+function desenharOferta() {
+  var c = document.getElementById("atualizacao");
+  if (!ofertaAtual || c.hidden) return;
+  document.getElementById("atu-texto").textContent = t("update.available", { version: ofertaAtual.versao });
+  // texto puro: o que veio de fora nunca vira HTML
+  document.getElementById("atu-mudou").textContent = notasNoIdioma(ofertaAtual.mudou).map(function (x) { return "• " + x; }).join("\n");
+}
+aoTrocarIdioma.push(desenharOferta);
+
+function oferecer(o) {
+  var c = document.getElementById("atualizacao");
+  ofertaAtual = o;
+  c.hidden = false;
+  desenharOferta();
+  document.getElementById("atu-nao").onclick = function () {
+    localStorage.setItem("atualizacao-adiada", o.numero + ":" + (Date.now() + ADIAR));
+    c.hidden = true;
+  };
+  document.getElementById("atu-sim").onclick = function () {
+    c.hidden = true;
+    baixarVersao();
+  };
+}
+
+// O download (até alguns minutos) corre por fora: dá para continuar colando. Só a troca da pasta trava o painel.
+async function baixarVersao() {
+  if (preparando || atualizando) return;
+  preparando = true;
+  var inicio = Date.now(), p;
+  avisarBusca(function () { return t("update.downloading"); });
+  try { p = await ajudante({ comando: "preparar", pasta: TMP, painel: RAIZ }, PRAZO_PREPARAR); }
+  catch (e) {
+    registrar({ operacao: "atualizar", codigo: (e && e.codigo) || "erro_no_painel", ms: Date.now() - inicio });
+    avisarBusca(function () { return explicar(e); });
+    return;
+  } finally { preparando = false; }
+  instalarQuandoLivre(p);
+}
+
+// Espera a colagem do momento acabar antes de trocar a pasta do painel.
+function instalarQuandoLivre(p) {
+  if (operacao) { setTimeout(function () { instalarQuandoLivre(p); }, 2000); return; }
+  executar("atualizar", function (id) { return atualizar(id, p); });
+}
+
+async function atualizar(id, p) {
+  mostrar(function () { return t("update.installing", { version: p.novaVersao }); });
+  // Quem troca a pasta é uma cópia do ajudante atual, fora da pasta do painel (a pasta inteira muda de lugar).
+  var a;
+  try { a = await ajudante({ comando: "aplicar", pasta: p.preparada, painel: RAIZ }, PRAZO_APLICAR, p.aplicador); }
+  catch (e) {
+    // Erro ou prazo depois da troca: vale o que está no disco. Se a versão já mudou, recarrega com ela.
+    if (versaoNoDisco() === VERSAO_PAINEL) throw e;
+    registrar({ operacao: "atualizar_aviso", codigo: (e && e.codigo) || "erro_no_painel" });
+    a = { versaoNova: versaoNoDisco(), extensaoMudou: false };
+  }
+  atualizando = true; // daqui até recarregar, nenhuma colagem começa (o ajudante no disco já é o novo)
+  localStorage.setItem("atualizacao-oferta", "");
+  localStorage.setItem("atualizacao-busca", "0");
+  localStorage.setItem("atualizacao-feita", JSON.stringify({ versao: a.versaoNova, extensao: !!a.extensaoMudou }));
+  setTimeout(recarregar, 1500);
+  return function () { return t("update.installed", { version: a.versaoNova }); };
+}
+
+// Solta o canal do Chrome antes de recarregar: o Node do painel sobrevive ao recarregamento e o canal velho
+// ficaria com o nome, e o painel novo avisaria "outro Premiere está recebendo" (visto na demonstração de 05/12).
+function recarregar() {
+  var feito = false, fim = function () { if (!feito) { feito = true; location.reload(); } };
+  try { if (canal) { canal.close(fim); setTimeout(fim, 3000); return; } } catch (e) { registrar({ operacao: "fechar_canal", codigo: e.code }); }
+  fim();
+}

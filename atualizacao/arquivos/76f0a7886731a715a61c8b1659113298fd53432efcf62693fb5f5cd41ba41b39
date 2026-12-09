@@ -1,0 +1,99 @@
+// Panel texts in the chosen language. English (locales\en-US.json) is the source and the fallback for any missing text:
+// a missing or broken translation never stops the panel. Language order: language.txt (chosen here or in the installer)
+// -> Windows display language (asked to the helper, the same criterion as the installer) -> English.
+// The file is shared with the helper, which tells the Chrome extension, so every part speaks the same language.
+var IDIOMA_ARQUIVO = path.join(DADOS, "language.txt");
+var idioma = LANGUAGES.base, textos = {}, textosBase = {}, aoTrocarIdioma = [];
+
+function achatarTextos(o, prefixo, r) {
+  r = r || {};
+  Object.keys(o || {}).forEach(function (k) {
+    var v = o[k], chave = prefixo ? prefixo + "." + k : k;
+    if (v && typeof v === "object") achatarTextos(v, chave, r); else if (typeof v === "string" && v) r[chave] = v;
+  });
+  return r;
+}
+
+function lerTextos(code) {
+  try { return achatarTextos(JSON.parse(fs.readFileSync(path.join(RAIZ, "locales", code + ".json"), "utf8").replace(/^\uFEFF/, ""))); }
+  catch (e) { registrar({ operacao: "idioma", codigo: "idioma_ilegivel", detalhe: code + " " + (e.code || e.name) }); return {}; }
+}
+
+// Text of a key: chosen language -> English -> the key itself (never empty, never an exception).
+// In After Effects a "<key>_ae" text wins when it exists (composition and layer instead of sequence and track).
+// {host} is the program the panel is running in.
+function t(chave, vars) {
+  if (NO_AFTER && (textos[chave + "_ae"] || textosBase[chave + "_ae"])) chave += "_ae";
+  return fill(textos[chave] || textosBase[chave] || chave, Object.assign({ host: PROGRAMA }, vars));
+}
+
+// The saved choice, or null (missing, too big, unknown code: all mean "no choice").
+function lerEscolha() {
+  try {
+    var b = fs.readFileSync(IDIOMA_ARQUIVO);
+    if (b.length > 64) return null;
+    var c = b.toString("utf8").replace(/^\uFEFF/, "").trim();
+    return isLanguage(c) ? c : null;
+  } catch (e) { return null; }
+}
+
+// Redraws every text on screen: the marked elements here, the rest through aoTrocarIdioma (messages, dialogs, lists).
+function aplicarIdioma(code) {
+  idioma = isLanguage(code) ? code : LANGUAGES.base;
+  textos = idioma === LANGUAGES.base ? textosBase : lerTextos(idioma);
+  if (document.documentElement) document.documentElement.lang = idioma;
+  document.querySelectorAll("[data-i18n]").forEach(function (e) { e.textContent = t(e.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function (e) {
+    var x = t(e.getAttribute("data-i18n-aria"));
+    e.setAttribute("aria-label", x);
+    e.setAttribute("title", x);
+  });
+  aoTrocarIdioma.forEach(function (f) { try { f(); } catch (e) { console.warn("idioma", e.name); } });
+}
+
+// Choice in the gear menu: saved for the next time (survives closing Premiere, updates and reinstalls).
+function escolherIdioma(code) {
+  if (!isLanguage(code)) return;
+  aplicarIdioma(code);
+  try {
+    fs.mkdirSync(DADOS, { recursive: true });
+    fs.writeFileSync(IDIOMA_ARQUIVO, code);
+  } catch (e) {
+    registrar({ operacao: "idioma", codigo: "nao_salvou_arquivo", detalhe: e.code });
+    mostrar(function () { return t("settings.save_failed"); });
+  }
+}
+
+// ---------- gear menu ----------
+(function () {
+  var caixa = document.getElementById("config"), lista = document.getElementById("cfg-idioma");
+  LANGUAGES.list.forEach(function (l) { // each language in its own name: whoever can't read the current one still finds theirs
+    var o = document.createElement("option");
+    o.value = l.code;
+    o.textContent = l.name;
+    lista.appendChild(o);
+  });
+  lista.onchange = function () { escolherIdioma(lista.value); };
+  document.getElementById("abrir-config").onclick = function () { caixa.hidden = !caixa.hidden; };
+  document.getElementById("cfg-fechar").onclick = function () { caixa.hidden = true; };
+  aoTrocarIdioma.push(function () {
+    lista.value = idioma;
+    document.getElementById("cfg-rotulo").textContent = t("settings.language") + (idioma === LANGUAGES.base ? "" : " / Language");
+  });
+})();
+
+// ---------- start ----------
+textosBase = lerTextos(LANGUAGES.base);
+(function () {
+  var escolha = lerEscolha();
+  // Until the helper answers: the last Windows language seen, then the panel browser's language.
+  aplicarIdioma(escolha || matchLanguage(localStorage.getItem("idioma-windows")) ||
+    matchLanguage(typeof navigator === "object" && navigator.language) || LANGUAGES.base);
+  if (escolha) return;
+  ajudante({ comando: "informar", pasta: TMP }, 30000).then(function (r) {
+    var w = typeof r.idiomaWindows === "string" ? r.idiomaWindows.slice(0, 40) : "";
+    localStorage.setItem("idioma-windows", w);
+    var c = matchLanguage(w) || LANGUAGES.base;
+    if (c !== idioma && !lerEscolha()) aplicarIdioma(c);
+  }, function (e) { console.warn("idioma", e && e.codigo); });
+})();

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "version": "1.3",
+  "description": "__MSG_appDesc__",
+  "default_locale": "en",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtt4WTTxuR8wpwqt8GcK3oh7dLv/0JnahJDTvoAtLV0coZuJPTIiAhIKsyx0G3tKOhiVD8awVfV1q9rrbfYTLnk1JpUVkT6s1woh7+ZlVZzaZgTFzREDMf5ijBc+eLnmpYsbBP6g5v2tCUKsghB0pARM1UMk2UzGqEl3osT1BdXFjGPE1W00rcwHp5gyDl/dRc9jUJFvRooXPxag7qbRWm078GxgKstHpZ3zPAfI336pQmyC0q9E8xt9vALzFjwwJB6OKA1AwUrfrK1+CDyQ5SU168p4OnjpOH/uJvS+BEFmniBFdQh/Qoh4MTyJW39D5/ucVjukQbkJI0DGISLBIQQIDAQAB",
+  "icons": {
+    "16": "icone16.png",
+    "32": "icone32.png",
+    "48": "icone48.png",
+    "128": "icone128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging",
+    "notifications"
+  ],
+  "background": {
+    "service_worker": "fundo.js"
+  },
+  "minimum_chrome_version": "105"
+}

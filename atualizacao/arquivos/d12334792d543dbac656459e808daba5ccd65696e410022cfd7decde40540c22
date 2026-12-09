@@ -1,0 +1,41 @@
+{
+ "appName": {
+  "message": "Relic Paste"
+ },
+ "appDesc": {
+  "message": "画像や GIF を右クリックすると、Premiere または After Effects に入ります。"
+ },
+ "chrome_description": {
+  "message": "画像や GIF を右クリックすると、Premiere または After Effects に入ります。"
+ },
+ "chrome_menu": {
+  "message": "Premiere/After に送る"
+ },
+ "chrome_panel_closed": {
+  "message": "Premiere/After Effects と Relic Paste パネル（ウィンドウ > エクステンション）を開いてから、もう一度お試しください。"
+ },
+ "chrome_url_blocked": {
+  "message": "このサイトはファイルを隠しています。画像を大きく表示して、そこからお試しください。"
+ },
+ "chrome_channel_suspicious": {
+  "message": "別のプログラムが Relic Paste になりすまそうとしました。何も送信していません。Premiere/After Effects を閉じてから開き直してください。続く場合はコンピューターを再起動してください。"
+ },
+ "chrome_panel_slow": {
+  "message": "Premiere/After Effects の応答に時間がかかりすぎました。もう一度試す前にタイムラインを確認してください。"
+ },
+ "chrome_panel_bad_reply": {
+  "message": "パネルから予期しない応答がありました。タイムラインを確認し、繰り返す場合は Relic Paste を再インストールしてください。"
+ },
+ "chrome_parts_mismatch": {
+  "message": "Relic Paste の各部品の間で通信がうまくいきませんでした。プログラムを再インストールしてください。"
+ },
+ "chrome_internal_error": {
+  "message": "Relic Paste で予期しないエラーが発生しました。もう一度お試しください。"
+ },
+ "chrome_not_responding": {
+  "message": "Premiere/After Effects の Relic Paste から応答がありません。インストールされていて、パネルが開いているか確認してください。"
+ },
+ "chrome_unknown": {
+  "message": "問題が発生しました（コード {code}）。もう一度お試しください。"
+ }
+}
