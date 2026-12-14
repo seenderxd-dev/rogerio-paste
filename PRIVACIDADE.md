@@ -1,6 +1,6 @@
 # Política de privacidade do Relic Paste
 
-Versão de 11 de dezembro de 2026, para o Relic Paste 1.0.0.
+Versão de 14 de dezembro de 2026, para o Relic Paste 1.0.0.
 
 Esta política explica o que o Relic Paste faz com dados: o que fica no seu computador, o que se conecta com a internet e o que pode chegar ao autor. Ela descreve o que o programa faz na versão 1.0.0.
 
