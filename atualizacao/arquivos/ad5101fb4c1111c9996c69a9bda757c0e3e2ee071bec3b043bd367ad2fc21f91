@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Notice + consent the Chrome Web Store asks for (user data policy): until "I agree", fundo.js sends nothing. Texts: _locales. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relic Paste</title>
+<link rel="icon" href="icone32.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05030E; color: #FFFFFF;
+         font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 34rem; padding: 2.5rem 1.5rem; }
+  img { width: 96px; height: 96px; display: block; margin: 0 0 1rem -16px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 1rem; }
+  p { margin: 0 0 1rem; }
+  .baixo { color: #C9C6D3; font-size: 0.95rem; margin-top: 1.25rem; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+  button { font: inherit; font-weight: 700; color: #05030E; background: #FF003E; border: 0; border-radius: 6px;
+           padding: 0.7rem 1.6rem; cursor: pointer; }
+  a { color: #FFFFFF; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  #pronto { font-weight: 700; border-left: 4px solid #FF003E; padding-left: 0.9rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icone128.png" alt="">
+  <h1 data-i18n="welcome_title">Before you start</h1>
+  <p data-i18n="welcome_text"></p>
+  <p data-i18n="welcome_nothing"></p>
+  <p id="pronto" data-i18n="welcome_done" role="status" hidden></p>
+  <div class="acoes">
+    <button id="concordo" type="button" data-i18n="welcome_agree">I agree</button>
+    <a id="privacidade" href="https://cultproduction.com.br/privacy" target="_blank" rel="noopener" data-i18n="welcome_privacy">Privacy policy</a>
+  </div>
+  <p class="baixo" id="aviso" data-i18n="welcome_decline"></p>
+</main>
+<script src="languages.js"></script>
+<script src="boas-vindas.js"></script>
+</body>
+</html>

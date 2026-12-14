@@ -1,0 +1,77 @@
+{
+ "appName": {
+  "message": "Relic Paste"
+ },
+ "appDesc": {
+  "message": "画像や GIF を右クリックすると、Premiere または After Effects に入ります。"
+ },
+ "chrome_description": {
+  "message": "画像や GIF を右クリックすると、Premiere または After Effects に入ります。"
+ },
+ "chrome_menu": {
+  "message": "Premiere/After に送る"
+ },
+ "chrome_panel_closed": {
+  "message": "Premiere/After Effects と Relic Paste パネル（ウィンドウ > エクステンション）を開いてから、もう一度お試しください。"
+ },
+ "chrome_panel_closed_in": {
+  "message": "{program} は開いていますが、Relic Paste パネルが開いていません。ウィンドウ > エクステンション > Relic Paste で開いてから、もう一度お試しください。"
+ },
+ "chrome_apps_closed": {
+  "message": "Premiere と After Effects が閉じています。どちらかを開いて Relic Paste パネル（ウィンドウ > エクステンション）を開いてから、もう一度お試しください。"
+ },
+ "chrome_url_blocked": {
+  "message": "このサイトはファイルを隠しています。画像を大きく表示して、そこからお試しください。"
+ },
+ "chrome_channel_suspicious": {
+  "message": "別のプログラムが Relic Paste になりすまそうとしました。何も送信していません。Premiere/After Effects を閉じてから開き直してください。続く場合はコンピューターを再起動してください。"
+ },
+ "chrome_panel_slow": {
+  "message": "Premiere/After Effects の応答に時間がかかりすぎました。もう一度試す前にタイムラインを確認してください。"
+ },
+ "chrome_panel_bad_reply": {
+  "message": "パネルから予期しない応答がありました。タイムラインを確認し、繰り返す場合は Relic Paste を再インストールしてください。"
+ },
+ "chrome_parts_mismatch": {
+  "message": "Relic Paste の各部品の間で通信がうまくいきませんでした。プログラムを再インストールしてください。"
+ },
+ "chrome_internal_error": {
+  "message": "Relic Paste で予期しないエラーが発生しました。もう一度お試しください。"
+ },
+ "chrome_not_responding": {
+  "message": "Premiere/After Effects の Relic Paste から応答がありません。インストールされていて、パネルが開いているか確認してください。"
+ },
+ "chrome_unknown": {
+  "message": "問題が発生しました（コード {code}）。もう一度お試しください。"
+ },
+ "chrome_send_to": {
+  "message": "送信先:"
+ },
+ "chrome_app_missing": {
+  "message": "このコンピューターに Relic Paste がインストールされていません。ダウンロードしてインストールしてから、もう一度お試しください。"
+ },
+ "chrome_download": {
+  "message": "Relic Paste をダウンロード"
+ },
+ "chrome_welcome_title": {
+  "message": "はじめる前に"
+ },
+ "chrome_welcome_text": {
+  "message": "画像・GIF・動画を右クリックして「{menu}」を選ぶと、Relic Paste はそのファイルのアドレス（URL）を、このコンピューターの Relic Paste プログラムに渡します。プログラムがファイルをダウンロードし、Premiere Pro または After Effects に配置します。"
+ },
+ "chrome_welcome_nothing": {
+  "message": "この拡張機能は、閲覧中のページを読み取らず、作者やサーバーには何も送信しません。"
+ },
+ "chrome_welcome_agree": {
+  "message": "同意する"
+ },
+ "chrome_welcome_privacy": {
+  "message": "プライバシーポリシー"
+ },
+ "chrome_welcome_done": {
+  "message": "準備ができました。画像・GIF・動画を右クリックして「{menu}」を選んでください。"
+ },
+ "chrome_welcome_decline": {
+  "message": "同意するまで、この拡張機能は何も送信しません。使わない場合は、Chrome の拡張機能ページから削除してください。"
+ }
+}

@@ -1,0 +1,20 @@
+// The consent page (boas-vindas.html). Texts follow Chrome's language (chrome.i18n); "I agree" is stored in chrome.storage.local
+// and fundo.js checks it before sending anything.
+const msg = k => chrome.i18n.getMessage("chrome_" + k);
+const menu = msg("menu");
+document.documentElement.lang = chrome.i18n.getMessage("@@ui_locale").replace("_", "-");
+for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = fill(msg(el.dataset.i18n), { menu });
+
+// The site's privacy page in the same language (fixed addresses, checked live on 13/12/2026).
+const PRIVACIDADE = { pt: "privacidade", es: "privacy-es", de: "privacy-de", fr: "privacy-fr", ja: "privacy-ja", zh: "privacy-zh" };
+const ui = chrome.i18n.getUILanguage().toLowerCase();
+const pagina = ui === "zh-tw" || ui === "zh-hk" ? "privacy" : PRIVACIDADE[ui.split("-")[0]] || "privacy";
+document.getElementById("privacidade").href = "https://cultproduction.com.br/" + pagina;
+
+function pronto() {
+  document.getElementById("pronto").hidden = false;
+  document.getElementById("concordo").hidden = true;
+  document.getElementById("aviso").hidden = true;
+}
+chrome.storage.local.get("concordou").then(d => { if (d.concordou) pronto(); });
+document.getElementById("concordo").addEventListener("click", () => chrome.storage.local.set({ concordou: Date.now() }).then(pronto));

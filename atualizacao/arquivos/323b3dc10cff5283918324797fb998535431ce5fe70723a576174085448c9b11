@@ -1,0 +1,77 @@
+{
+ "appName": {
+  "message": "Relic Paste"
+ },
+ "appDesc": {
+  "message": "Rechtsklick auf ein Bild oder GIF, und es landet in Premiere oder After Effects."
+ },
+ "chrome_description": {
+  "message": "Rechtsklick auf ein Bild oder GIF, und es landet in Premiere oder After Effects."
+ },
+ "chrome_menu": {
+  "message": "An Premiere/After senden"
+ },
+ "chrome_panel_closed": {
+  "message": "Öffne Premiere/After Effects und das Panel Relic Paste (Fenster > Erweiterungen) und versuche es erneut."
+ },
+ "chrome_panel_closed_in": {
+  "message": "{program} ist geöffnet, aber das Panel Relic Paste nicht. Öffne es unter Fenster > Erweiterungen > Relic Paste und versuche es erneut."
+ },
+ "chrome_apps_closed": {
+  "message": "Premiere und After Effects sind geschlossen. Öffne eines davon mit dem Panel Relic Paste (Fenster > Erweiterungen) und versuche es erneut."
+ },
+ "chrome_url_blocked": {
+  "message": "Diese Website versteckt die Datei. Öffne das große Bild und versuche es von dort."
+ },
+ "chrome_channel_suspicious": {
+  "message": "Ein anderes Programm hat versucht, sich als Relic Paste auszugeben. Es wurde nichts gesendet. Schließe Premiere/After Effects und öffne es erneut; wenn es weiter passiert, starte den Computer neu."
+ },
+ "chrome_panel_slow": {
+  "message": "Premiere/After Effects hat zu lange nicht geantwortet. Prüfe das Schnittfenster, bevor du es erneut versuchst."
+ },
+ "chrome_panel_bad_reply": {
+  "message": "Das Panel hat unerwartet geantwortet. Prüfe das Schnittfenster und installiere Relic Paste neu, wenn es wieder passiert."
+ },
+ "chrome_parts_mismatch": {
+  "message": "Die Teile von Relic Paste haben sich nicht verstanden. Installiere das Programm neu."
+ },
+ "chrome_internal_error": {
+  "message": "In Relic Paste ist ein unerwarteter Fehler aufgetreten. Versuche es erneut."
+ },
+ "chrome_not_responding": {
+  "message": "Relic Paste in Premiere/After Effects hat nicht geantwortet. Prüfe, ob es installiert und das Panel geöffnet ist."
+ },
+ "chrome_unknown": {
+  "message": "Etwas ist schiefgelaufen (Code {code}). Versuche es erneut."
+ },
+ "chrome_send_to": {
+  "message": "Senden an:"
+ },
+ "chrome_app_missing": {
+  "message": "Relic Paste ist auf diesem Computer nicht installiert. Lade es herunter, installiere es und versuche es noch einmal."
+ },
+ "chrome_download": {
+  "message": "Relic Paste herunterladen"
+ },
+ "chrome_welcome_title": {
+  "message": "Bevor du loslegst"
+ },
+ "chrome_welcome_text": {
+  "message": "Wenn du mit der rechten Maustaste auf ein Bild, GIF oder Video klickst und „{menu}“ wählst, nimmt Relic Paste die Adresse (URL) dieser Datei und übergibt sie an das Programm Relic Paste auf diesem Computer. Das Programm lädt die Datei herunter und legt sie in Premiere Pro oder After Effects ab."
+ },
+ "chrome_welcome_nothing": {
+  "message": "Die Erweiterung liest die Seiten, die du besuchst, nicht und sendet nichts an den Entwickler oder an einen Server."
+ },
+ "chrome_welcome_agree": {
+  "message": "Ich stimme zu"
+ },
+ "chrome_welcome_privacy": {
+  "message": "Datenschutzerklärung"
+ },
+ "chrome_welcome_done": {
+  "message": "Fertig. Klicke mit der rechten Maustaste auf ein Bild, GIF oder Video und wähle „{menu}“."
+ },
+ "chrome_welcome_decline": {
+  "message": "Solange du nicht zustimmst, sendet die Erweiterung nichts. Wenn du sie nicht nutzen möchtest, entferne sie auf der Erweiterungsseite von Chrome."
+ }
+}

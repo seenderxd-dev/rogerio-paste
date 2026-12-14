@@ -1,0 +1,77 @@
+{
+ "appName": {
+  "message": "Relic Paste"
+ },
+ "appDesc": {
+  "message": "右键点击图片或 GIF，它就会进入 Premiere 或 After Effects。"
+ },
+ "chrome_description": {
+  "message": "右键点击图片或 GIF，它就会进入 Premiere 或 After Effects。"
+ },
+ "chrome_menu": {
+  "message": "发送到 Premiere/After"
+ },
+ "chrome_panel_closed": {
+  "message": "请打开 Premiere/After Effects 和 Relic Paste 面板（窗口 > 扩展），然后重试。"
+ },
+ "chrome_panel_closed_in": {
+  "message": "{program} 已打开，但 Relic Paste 面板没有打开。请在 窗口 > 扩展 > Relic Paste 中打开它，然后重试。"
+ },
+ "chrome_apps_closed": {
+  "message": "Premiere 和 After Effects 都已关闭。请打开其中一个和 Relic Paste 面板（窗口 > 扩展），然后重试。"
+ },
+ "chrome_url_blocked": {
+  "message": "此网站隐藏了文件。请打开大图后再从大图尝试。"
+ },
+ "chrome_channel_suspicious": {
+  "message": "有其他程序试图冒充 Relic Paste。未发送任何内容。请关闭并重新打开 Premiere/After Effects；如果问题持续，请重启电脑。"
+ },
+ "chrome_panel_slow": {
+  "message": "Premiere/After Effects 响应时间过长。重试前请先检查时间轴。"
+ },
+ "chrome_panel_bad_reply": {
+  "message": "面板返回了意外的响应。请检查时间轴，如果再次发生，请重新安装 Relic Paste。"
+ },
+ "chrome_parts_mismatch": {
+  "message": "Relic Paste 的各个组件之间无法正常通信。请重新安装该程序。"
+ },
+ "chrome_internal_error": {
+  "message": "Relic Paste 发生意外错误。请重试。"
+ },
+ "chrome_not_responding": {
+  "message": "Premiere/After Effects 中的 Relic Paste 没有响应。请检查它是否已安装，以及面板是否已打开。"
+ },
+ "chrome_unknown": {
+  "message": "出现问题（代码 {code}）。请重试。"
+ },
+ "chrome_send_to": {
+  "message": "发送到："
+ },
+ "chrome_app_missing": {
+  "message": "这台电脑上没有安装 Relic Paste。请下载并安装后再试一次。"
+ },
+ "chrome_download": {
+  "message": "下载 Relic Paste"
+ },
+ "chrome_welcome_title": {
+  "message": "开始之前"
+ },
+ "chrome_welcome_text": {
+  "message": "右键点击图片、GIF 或视频并选择“{menu}”时，Relic Paste 会获取该文件的地址（URL），并交给这台电脑上的 Relic Paste 程序。程序会下载该文件，并将其放入 Premiere Pro 或 After Effects。"
+ },
+ "chrome_welcome_nothing": {
+  "message": "此扩展程序不会读取所浏览的网页，也不会向作者或任何服务器发送任何内容。"
+ },
+ "chrome_welcome_agree": {
+  "message": "我同意"
+ },
+ "chrome_welcome_privacy": {
+  "message": "隐私政策"
+ },
+ "chrome_welcome_done": {
+  "message": "已就绪。右键点击图片、GIF 或视频，然后选择“{menu}”。"
+ },
+ "chrome_welcome_decline": {
+  "message": "在同意之前，此扩展程序不会发送任何内容。如果不想使用，可以在 Chrome 的扩展程序页面中将其移除。"
+ }
+}

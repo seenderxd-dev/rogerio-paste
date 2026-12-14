@@ -1,0 +1,18 @@
+Relic Paste - License / Licença
+
+Copyright (c) 2026 Matheus, Cult Production (Relic Paste). All rights reserved.
+
+ENGLISH
+- You may use Relic Paste for free, including for commercial work (for example, editing videos for clients).
+- You may not sell Relic Paste, redistribute it in modified form, or present yourself as its author.
+- Relic Paste is provided "as is", without warranty of any kind. The author is not liable for any damage arising
+  from its use.
+- The FFmpeg included with Relic Paste has its own license (LGPL-3.0-or-later). See docs\THIRD_PARTY.txt.
+
+PORTUGUÊS
+Copyright (c) 2026 Matheus (Relic Paste). Todos os direitos reservados.
+- Você pode usar o Relic Paste de graça, inclusive em trabalho comercial (por exemplo, editar vídeos para clientes).
+- É proibido revender o Relic Paste, redistribuí-lo modificado ou se apresentar como o autor.
+- O Relic Paste é fornecido "como está", sem garantia de nenhum tipo. O autor não responde por danos causados
+  pelo uso.
+- O FFmpeg que vai junto com o Relic Paste tem licença própria (LGPL-3.0-or-later). Veja docs\THIRD_PARTY.txt.

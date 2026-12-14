@@ -1,33 +1,61 @@
 rogerio-paste-atualizacao 1
-numero 3
-versao 0.8.0
-mudou Nome novo: Relic Paste, com ícone novo
-mudou Agora funciona no After Effects 2025 e 2026: a imagem ou GIF entra como camada nova no tempo atual e um Ctrl+Z desfaz tudo
-mudou O menu do Chrome agora é "Jogar no Premiere/After"
-mudou 7 idiomas: engrenagem no painel > Idioma
-mudou Instalador novo, com caixinhas para escolher Premiere, After ou os dois
-mudou Imagens e GIFs de sites como o Firebase voltaram a baixar
-mudou Espaço ou Enter depois do PASTE não colam de novo
-mudou Relatórios de problema mais seguros e correções menores
-mudou [en-US] New name: Relic Paste, with a new icon
-mudou [en-US] Now works in After Effects 2025 and 2026 too: the image or GIF becomes a new layer at the current time, and one Undo removes it
-mudou [en-US] Chrome menu is now "Send to Premiere/After"
-mudou [en-US] 7 languages: gear button in the panel > Language
-mudou [en-US] New installer with checkboxes to choose Premiere, After or both
-mudou [en-US] Images and GIFs from sites like Firebase download again
-mudou [en-US] Space or Enter after PASTE no longer pastes again
-mudou [en-US] Safer problem reports and smaller fixes
-mudou [pt-BR] Nome novo: Relic Paste, com ícone novo
-mudou [pt-BR] Agora funciona no After Effects 2025 e 2026: a imagem ou GIF entra como camada nova no tempo atual e um Ctrl+Z desfaz tudo
-mudou [pt-BR] O menu do Chrome agora é "Jogar no Premiere/After"
-mudou [pt-BR] 7 idiomas: engrenagem no painel > Idioma
-mudou [pt-BR] Instalador novo, com caixinhas para escolher Premiere, After ou os dois
-mudou [pt-BR] Imagens e GIFs de sites como o Firebase voltaram a baixar
-mudou [pt-BR] Espaço ou Enter depois do PASTE não colam de novo
-mudou [pt-BR] Relatórios de problema mais seguros e correções menores
-arquivo ebed237263a0e8e7c0d17f994e48a33c7fce599fd0c68953bb8715c0eede3ea7 3902 painel/arquivos.js
-arquivo b362caea280bad12b5db851258841f9ea8dfc0add7ddc30f4b724f81597a8278 7264 painel/atualizar.js
-arquivo 3180c9ae443d16b0ce8f4ea89fbb3260ba39484239c01c7362bb9562eb683a1d 59392 painel/bin/ajudante.exe
+numero 5
+versao 1.0.0
+mudou Versão 1.0.0: saiu do beta, com ícone novo (a folha alfinetada)
+mudou Efeitos sonoros: MP3 e WAV entram numa faixa de áudio livre no Premiere, ou como camada no After
+mudou Vídeo entra com o som, e MP4 ou MP3 copiado no Explorer também cola
+mudou Funciona com o Claude (IA): ele acha memes e sons e cola pra você. Engrenagem > Claude
+mudou O Claude só cola de sites de mídia confiáveis, a não ser que você desmarque a caixinha na engrenagem
+mudou Vídeo de câmera (áudio LPCM e AC-3) entra junto com o som
+mudou O instalador abre em inglês; dá pra trocar o idioma na primeira tela
+mudou Correções de segurança e estabilidade
+mudou [en-US] Version 1.0.0: out of beta, with a new icon (the pinned leaf)
+mudou [en-US] Sound effects: MP3 and WAV go on a free audio track in Premiere, or as a layer in After
+mudou [en-US] Videos keep their sound, and an MP4 or MP3 copied in File Explorer pastes too
+mudou [en-US] Works with Claude (AI): it finds memes and sounds and pastes them for you. Gear > Claude
+mudou [en-US] Claude only pastes from trusted media sites, unless you untick the box in the gear menu
+mudou [en-US] Safety and stability fixes
+mudou [pt-BR] Versão 1.0.0: saiu do beta, com ícone novo (a folha alfinetada)
+mudou [pt-BR] Efeitos sonoros: MP3 e WAV entram numa faixa de áudio livre no Premiere, ou como camada no After
+mudou [pt-BR] Vídeo entra com o som, e MP4 ou MP3 copiado no Explorer também cola
+mudou [pt-BR] Funciona com o Claude (IA): ele acha memes e sons e cola pra você. Engrenagem > Claude
+mudou [pt-BR] O Claude só cola de sites de mídia confiáveis, a não ser que você desmarque a caixinha na engrenagem
+mudou [pt-BR] Vídeo de câmera (áudio LPCM e AC-3) entra junto com o som
+mudou [pt-BR] O instalador abre em inglês; dá pra trocar o idioma na primeira tela
+mudou [pt-BR] Correções de segurança e estabilidade
+mudou [es-ES] Versión 1.0.0: sale de la beta, con un icono nuevo (la hoja con alfiler)
+mudou [es-ES] Efectos de sonido: MP3 y WAV van a una pista de audio libre en Premiere, o como capa en After
+mudou [es-ES] Los videos conservan su sonido, y un MP4 o MP3 copiado en el Explorador también se pega
+mudou [es-ES] Funciona con Claude (IA): busca memes y sonidos y los pega por ti. Engranaje > Claude
+mudou [es-ES] Claude solo pega desde sitios de medios de confianza, salvo que desmarques la casilla en el engranaje
+mudou [es-ES] Correcciones de seguridad y estabilidad
+mudou [fr-FR] Version 1.0.0 : sortie de la bêta, avec une nouvelle icône (la feuille épinglée)
+mudou [fr-FR] Effets sonores : MP3 et WAV vont sur une piste audio libre dans Premiere, ou en calque dans After
+mudou [fr-FR] Les vidéos gardent leur son, et un MP4 ou MP3 copié dans l'Explorateur se colle aussi
+mudou [fr-FR] Fonctionne avec Claude (IA) : il trouve des mèmes et des sons et les colle pour vous. Engrenage > Claude
+mudou [fr-FR] Claude ne colle que depuis des sites de confiance, sauf si vous décochez la case dans l'engrenage
+mudou [fr-FR] Corrections de sécurité et de stabilité
+mudou [de-DE] Version 1.0.0: raus aus der Beta, mit neuem Symbol (das angepinnte Blatt)
+mudou [de-DE] Soundeffekte: MP3 und WAV landen in Premiere auf einer freien Audiospur, in After als Ebene
+mudou [de-DE] Videos behalten ihren Ton, und eine im Explorer kopierte MP4 oder MP3 lässt sich auch einfügen
+mudou [de-DE] Funktioniert mit Claude (KI): Er findet Memes und Sounds und fügt sie für dich ein. Zahnrad > Claude
+mudou [de-DE] Claude fügt nur von vertrauenswürdigen Medienseiten ein, außer du entfernst das Häkchen im Zahnrad
+mudou [de-DE] Sicherheits- und Stabilitätskorrekturen
+mudou [ja-JP] バージョン 1.0.0：ベータ版を卒業し、新しいアイコン（ピン留めの葉）に
+mudou [ja-JP] 効果音：MP3 と WAV は Premiere では空いているオーディオトラックに、After ではレイヤーとして入ります
+mudou [ja-JP] 動画は音声付きで入り、エクスプローラーでコピーした MP4 や MP3 も貼り付けられます
+mudou [ja-JP] Claude（AI）に対応：ミームや効果音を探して貼り付けます。歯車 > Claude
+mudou [ja-JP] Claude は信頼できるメディアサイトからのみ貼り付けます（歯車のチェックを外すと解除）
+mudou [ja-JP] セキュリティと安定性の修正
+mudou [zh-CN] 1.0.0 版：正式版，新图标（钉住的叶子）
+mudou [zh-CN] 音效：MP3 和 WAV 在 Premiere 中放到空闲的音频轨道，在 After 中作为图层
+mudou [zh-CN] 视频保留声音，在资源管理器中复制的 MP4 或 MP3 也能粘贴
+mudou [zh-CN] 支持 Claude（AI）：它会找表情包和音效并帮你粘贴。齿轮 > Claude
+mudou [zh-CN] Claude 只从可信的媒体网站粘贴，除非你在齿轮菜单中取消勾选
+mudou [zh-CN] 安全性和稳定性修复
+arquivo 8d2b537d563c2278d8528f66b57af9cee6a31dfd75f39e6fe188d343ab0b5bde 6223 painel/arquivos.js
+arquivo 9bdf51a4df97d72177f08848dba9fb87ac4e3412d40d4fb97e101eb6a59a26db 7327 painel/atualizar.js
+arquivo 0b0c3a034cdee160029fc297334a43733fcbc229bea79f6b0f49e30ecb8ea01f 123904 painel/bin/ajudante.exe
 arquivo f1e708279e1dbd7c02f71a4d20960f2b81d060c726c711b556d267ff21f30de3 94887424 painel/bin/ffmpeg/avcodec-63.dll
 arquivo 2bf0b8878e2962074a6145b36fc61e2d43211fd3e3ba0dfb05e9f5cfbaff97f8 4950528 painel/bin/ffmpeg/avdevice-63.dll
 arquivo 29af8c7fd2b04c5cb11b31154be523af6da24fda724e6d236ebc012582081bbb 32261120 painel/bin/ffmpeg/avfilter-12.dll
@@ -43,39 +71,42 @@ arquivo e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8 4352 pa
 arquivo da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768 7651 painel/bin/ffmpeg/LICENSE.txt
 arquivo 1d3a1185503f540ae9eea6d23b21c86892013c9b01e36e980795b1acff76849d 754688 painel/bin/ffmpeg/swresample-7.dll
 arquivo b08ac06e5c70f4e253cfd18f874ee9298da2297d8a99df0625bc459e7a784eb3 2422784 painel/bin/ffmpeg/swscale-10.dll
+arquivo 5fa32bf2824b3fceffba5c3715f09cc00b25e7e0a0607b5eecdc3e1b335ad180 61498 painel/claude/relic-paste.mcpb
 arquivo eedc2c7033fcb546a820ff818f842a6df1475e4db47f80bc04969472844ed60d 3543 painel/conexao.js
-arquivo 62efb18e3c82694351c45e05417b8a4c9c35649abc4a120ba8f646d27d75ad82 1573 painel/CSXS/manifest.xml
-arquivo 551492f81e341e843984a8b2be88d49b42e666cc6326aa08f41fac1dace7ee36 13404 painel/host.jsx
-arquivo 76f0a7886731a715a61c8b1659113298fd53432efcf62693fb5f5cd41ba41b39 4878 painel/i18n.js
-arquivo 6a5bbeffc9e0054cb9232bb18ed6beaa196437527c46c8e429b6ab756dfd0168 809 painel/icone.png
-arquivo 945bd42557634b7da72d570e66337f23527426bef8b37d215c8b4277bc1844d7 1705 painel/icone@2x.png
-arquivo 4d48981b8a573ef4017d1fb1f832a66be7e8a7a038230991e6ba2f096511d154 4798 painel/index.html
-arquivo 91f52bf86a2e71a9c9037811c266d7bfa58a3dbbb806160a205621c6a971ef23 3208 painel/languages.js
-arquivo 0b1c370683043ed16867a935b057b1dcdca8ab7b7f79bd4f2a99c644f9fbba12 17986 painel/locales/de-DE.json
-arquivo 24e1805366a15d3755999e780fbb090ac215e38fb7d94e84d868781648fedf50 15435 painel/locales/en-US.json
-arquivo e66df8b7488e6722ed4189f2525929ba7bdc3933a1ad329a082f1021bef71d37 16453 painel/locales/es-ES.json
-arquivo c88b692aeab6fce369e82f5a6002c2967db125438dc59f144191be4b75bd2c2d 17931 painel/locales/fr-FR.json
-arquivo d979891ccf587a52d4130223312369c553dfdcfa381010c6e895e273c3174e37 22963 painel/locales/ja-JP.json
-arquivo a0677568e1e45b364fa69318a0fc430d61c470829f4d3fb874c8ccbf151e0131 15750 painel/locales/pt-BR.json
-arquivo a4fd681fdf516a382437bd013171b93d3c96ad7c9e2b70f4558aa5124a52a83e 15455 painel/locales/zh-CN.json
-arquivo 5ee93d3d81bbe562c95ca4efd9986c7f69d86ef40a451ecbe7b752bc5d342275 2322 painel/logo.png
-arquivo 18482fb921a77c5d7bb68e60456829835691a9ebc9fa3d34786b5699719a53f8 17954 painel/main.js
-arquivo 82b61bd00b5fbd540c9ca017f1a4cb794b0abcf3d539e2d7c6f0637ef7703ef5 3362 painel/mensagens.js
-arquivo 4f24cbc62d4addfafbb47a8f1142b1c872814d3814eeab42781b95ebbbda148e 17680 painel/META-INF/signatures.xml
+arquivo a2f07aec3f71a678e4784efefcc4055d1d60d7339eeb137d60cbbeaa7d9b9a99 1573 painel/CSXS/manifest.xml
+arquivo 353c576959e6ed8adedd77d068dc95c87d8fd1535022a4ea96b256cb3a0d1037 15820 painel/host.jsx
+arquivo 39f20eafb79b1c29423844967df6128fe98cd12c4b8f8a57377cbc0b5a1c5f90 8253 painel/i18n.js
+arquivo 5b1d8eb41134746b8131e7ef09001de0b698a7c4ef473dfc0fdec2b83844cd45 819 painel/icone.png
+arquivo 2a7a3b4738c9acf324fc0ced9cba7eaa79512fb0413296dec20190c573ca49a7 1602 painel/icone@2x.png
+arquivo 433532d7dc8e36f05001ad512d971854b17d093a4972566927e9875bff149b6e 6639 painel/index.html
+arquivo b55937ff4d5240eec3c6b7c1904f44ed7378f592cef6f36c7d1d92f5c118e3e3 4056 painel/languages.js
+arquivo 835a84525fc84882b101ec9fcbcaa9c9c857d13c5374fc3388544f388aa21255 21925 painel/locales/de-DE.json
+arquivo 2b7316ce204abbf2eb9db803343ae9ae1d1d56988f651f90c72c3f3c134c6b53 18760 painel/locales/en-US.json
+arquivo 7e81fe1e7414b58fc58ab9e8b893ee1e249fd8137f1b4cf0f44c7c970ff57e02 20044 painel/locales/es-ES.json
+arquivo e061efa901933d1dab391bcd3747eec114d6c14cacf213edad53a37ed4f2d7fa 21793 painel/locales/fr-FR.json
+arquivo ac3d2f82edfaf3096e1c358ee4c696c751e334a53e8378ccfaa92ea2c09acd22 27691 painel/locales/ja-JP.json
+arquivo f47a3cb35882a32c9577dcdcdd43608baa802be2338021419075f32c01d7cca1 19251 painel/locales/pt-BR.json
+arquivo 61290ee12d660a93bb263d4fa25fbb3faf218bf2b3f0ee300941909636e68d32 18921 painel/locales/zh-CN.json
+arquivo e2c9fbc998c20f2d0db40b780d6cd8df19ba16b82dae7739c60adf798eba61fa 2766 painel/logo.png
+arquivo c4a429aea1a5155b33e318f7d1030d5c24a04eccdf03714cb33e85876b46e5dc 23960 painel/main.js
+arquivo d52dd8b6f0b77ae844a61104ee4b042efa5ebd50bf3d5c1af7206f948b863aeb 3474 painel/mensagens.js
+arquivo a673443e9b0ce7ff2ec64849a6630f1d9c60f60a7ba4436ed69a1bf901af9642 17867 painel/META-INF/signatures.xml
 arquivo 6f4ece9eef5c4e518ad56a6f82d14e95f93e4e5d07b1cb8d22de8666d7ac3d7f 41 painel/mimetype
-arquivo b5fe4fcd1347dd8a4eda7479890ef3154587ed12720987b85281a2631068bec3 8647 painel/relatos.js
-arquivo e21cdddcd36587dcfd73725384ff4b679709a9634704d6259f4cef2ef37620f2 1721 extensao/_locales/de/messages.json
-arquivo 5990bdf75a53a41bc6f0c3dd7cec6d752c993e49e5ff7521fa3e9543b54861d5 1510 extensao/_locales/en/messages.json
-arquivo 2a0e01a594c5e0d9e4f340ae48365dad2d0ed8fad2cee813518062ae8b5b4e05 1590 extensao/_locales/es/messages.json
-arquivo 7f9b8e240665287a2fbc5df5a61c49988d71bb3e70904789308f097c603939db 1663 extensao/_locales/fr/messages.json
-arquivo d12334792d543dbac656459e808daba5ccd65696e410022cfd7decde40540c22 2127 extensao/_locales/ja/messages.json
-arquivo 978465efc46a7e80a8f98566be9c1a89387fdccd78112fa51e98c0dc13672ec2 1530 extensao/_locales/pt_BR/messages.json
-arquivo 978465efc46a7e80a8f98566be9c1a89387fdccd78112fa51e98c0dc13672ec2 1530 extensao/_locales/pt_PT/messages.json
-arquivo 05ceb66bc198b018c20387530b7cbc54c41c49942b3419d050d83b73fe11cbf5 1542 extensao/_locales/zh_CN/messages.json
-arquivo 03eeee569d2a5aa0221885b09077ad1170ac33e614dc8e7ba140fc51c4d28ba4 2896 extensao/fundo.js
-arquivo d2ee445052d7535cd5857a36d02010138a99028ff5fba87d0ffdd954eee582d2 3612 extensao/icone128.png
-arquivo a2267004148e4e33d7f1422549e5d8d5f903b88af022de3c21a84e55adc03878 586 extensao/icone16.png
-arquivo 9129e67c58db0f93b37c9cac8e6deb64ffce831f36485dbaf76690e584bb2868 1144 extensao/icone32.png
-arquivo 9949a8a85b1f75db0c2ab61372fe9d5724a1f6f259727d8c775625d2546e6897 1769 extensao/icone48.png
-arquivo 91f52bf86a2e71a9c9037811c266d7bfa58a3dbbb806160a205621c6a971ef23 3208 extensao/languages.js
-arquivo a6c4e51c0b0314cd2377e248f94e0bbf5cc51fd2f8872e60fdc6f0ccd3abd6e7 841 extensao/manifest.json
+arquivo be5f64087a8bf0701f86c6219c2903b55442b1aab96dd0b118194e767735aa16 9733 painel/relatos.js
+arquivo 323b3dc10cff5283918324797fb998535431ce5fe70723a576174085448c9b11 3408 extensao/_locales/de/messages.json
+arquivo e226d1ceee565bee17f1f18746885ed34916aab3200ba3ccab84143b6e3f0bf1 2966 extensao/_locales/en/messages.json
+arquivo ec6ee781db467a6e8a818ff68739f037575248053ac4f80ccb19db9fcbc3fe04 3113 extensao/_locales/es/messages.json
+arquivo b0068acf4c229ef3ea3850666571e50b8d96c01345c055cc2e0131a3666ade21 3314 extensao/_locales/fr/messages.json
+arquivo 564681b10cdcfe66c58f544d4d3af7a11741df9d39768e298b1483966529c2e3 4081 extensao/_locales/ja/messages.json
+arquivo c74eacd294d4c5f816fa72780a65acccf6bb2aaf11c5541f28ae5e9f3cf0743b 3065 extensao/_locales/pt_BR/messages.json
+arquivo c74eacd294d4c5f816fa72780a65acccf6bb2aaf11c5541f28ae5e9f3cf0743b 3065 extensao/_locales/pt_PT/messages.json
+arquivo 416531a37389da548de002596f373bc62835f0e1105b4ed22c61f24cf329a1f6 3043 extensao/_locales/zh_CN/messages.json
+arquivo ad5101fb4c1111c9996c69a9bda757c0e3e2ee071bec3b043bd367ad2fc21f91 2048 extensao/boas-vindas.html
+arquivo 42426cfc1d18eedeb19f5898cda2fc0fe084aa58aacb03759f2d20998b9812bc 1338 extensao/boas-vindas.js
+arquivo 2356d0d88c1828974eb64ae25e75a3e3a9569297f92b64b8f0cad8f964de520f 6577 extensao/fundo.js
+arquivo 8b1622df288faba0e10594d8a8b4c6f486ad20a5eeb078bd5a253f61fa3988ae 6291 extensao/icone128.png
+arquivo c3684f3a5e5512ad54557181bd2a65d8718178b374d21816f82a931d15c34c72 589 extensao/icone16.png
+arquivo ad9ece83c377bf3f928baef20f7ac82344e824a6f178b33e0930de26cfb1bdaf 1216 extensao/icone32.png
+arquivo 1146abfdc34947eac5f26dee6a8297394181ad57d9107e93b67d80a11ea1ee3a 1942 extensao/icone48.png
+arquivo b55937ff4d5240eec3c6b7c1904f44ed7378f592cef6f36c7d1d92f5c118e3e3 4056 extensao/languages.js
+arquivo 05c02b24b4e658de0804d9bd423b8e33166aa272e3b20eae4216a245858764ef 883 extensao/manifest.json

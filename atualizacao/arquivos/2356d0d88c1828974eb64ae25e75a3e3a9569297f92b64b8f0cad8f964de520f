@@ -1,0 +1,107 @@
+// Right-click on an image, GIF or video -> sends only the address to the panel open in Premiere or After Effects.
+// Language: the one chosen in Relic Paste. The helper sends it ("idioma") with each reply, and the panel's own sentence ("texto")
+// already comes in it. Without it (Windows program missing or old): Chrome's language, through chrome.i18n.
+// Texts live in _locales (generated from codigo/locales by i18n.js); languages.js is the shared language list.
+importScripts("languages.js");
+
+// Codes the helper sends straight to Chrome (protocol: never translated) -> text key.
+const AVISOS = {
+  painel_fechado: "panel_closed", endereco_bloqueado: "url_blocked", canal_suspeito: "channel_suspicious", painel_demorou: "panel_slow",
+  painel_resposta_invalida: "panel_bad_reply", pedido_invalido: "parts_mismatch", erro_interno: "internal_error",
+  programas_fechados: "apps_closed"
+};
+// The program is open but its panel isn't (the helper picks the destination: Navegador.cs, Destino).
+const SEM_PAINEL = { sem_painel_premiere: "Premiere Pro", sem_painel_after: "After Effects" };
+const cache = {};
+
+// Messages of a Relic Paste language, read from this extension's own files. Only codes from the list (nothing from outside becomes
+// a path). null = use Chrome's language.
+function mensagensDe(code) {
+  const l = LANGUAGES.list.find(x => x.code === code);
+  if (!l) return Promise.resolve(null);
+  if (!cache[code]) cache[code] = fetch(chrome.runtime.getURL("_locales/" + l.chrome[0] + "/messages.json")).then(r => r.json()).catch(() => null);
+  return cache[code];
+}
+
+function texto(msgs, chave, vars) {
+  const m = msgs && msgs["chrome_" + chave] ? msgs["chrome_" + chave].message.replace(/\$\$/g, "$") : chrome.i18n.getMessage("chrome_" + chave);
+  return fill(m || chave, vars);
+}
+
+// The menu: one item "Send to Premiere/After"; with both panels open, the same item gets an arrow with "Premiere Pro" and
+// "After Effects" (the user picks). Chrome can't ask before showing the menu, so the helper keeps a port open and says which
+// panels are open whenever that changes (Navegador.cs: Vigiar). Without that news (old helper, port closed): one item, and the
+// helper itself asks with a small window when both are open.
+const PROGRAMAS = { premiere: "Premiere Pro", after: "After Effects" };
+let titulo = chrome.i18n.getMessage("chrome_menu"), dois = null, porta = null;
+
+// removeAll antes de criar: numa atualização da extensão o menu antigo ainda existe e o id repetiria.
+function montar(comSeta, forcar) {
+  if (dois === comSeta && !forcar) return;
+  dois = comSeta;
+  const erro = () => void chrome.runtime.lastError;
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({ id: "jogar", title: titulo, contexts: ["image", "video"] }, erro);
+    if (comSeta) for (const p in PROGRAMAS) chrome.contextMenus.create({ id: p, parentId: "jogar", title: PROGRAMAS[p], contexts: ["image", "video"] }, erro);
+  });
+}
+
+function vigiar() {
+  if (porta) return;
+  try { porta = chrome.runtime.connectNative("com.rogerio.paste"); } catch (e) { porta = null; return; }
+  porta.onMessage.addListener(async m => {
+    if (!m || !Array.isArray(m.abertos)) return; // an old helper answers {codigo} and closes: ignored
+    const msgs = await mensagensDe(m.idioma);
+    if (msgs) titulo = texto(msgs, "menu");
+    montar(m.abertos.includes("premiere") && m.abertos.includes("after"), !!msgs);
+  });
+  porta.onDisconnect.addListener(() => { void chrome.runtime.lastError; porta = null; montar(false); });
+  porta.postMessage({ vigiar: true });
+}
+
+// Consent (Chrome Web Store user data policy): nothing is sent until "I agree" on boas-vindas.html. A new install opens the page;
+// someone updating without it sees the page on their first click.
+const concordou = () => chrome.storage.local.get("concordou").then(d => !!d.concordou, () => false);
+const boasVindas = () => chrome.tabs.create({ url: chrome.runtime.getURL("boas-vindas.html") });
+chrome.runtime.onInstalled.addListener(d => {
+  montar(false, true);
+  if (d && d.reason === "install") concordou().then(ok => { if (!ok) boasVindas(); });
+});
+chrome.runtime.onStartup.addListener(vigiar);
+vigiar(); // every time the service worker wakes up (the open port keeps it awake)
+
+// "Download Relic Paste" (button or the notice itself): opens the fixed download page (LANGUAGES.site), never a link from outside.
+const baixar = id => { if (String(id).startsWith("baixar-")) chrome.tabs.create({ url: LANGUAGES.site }); };
+chrome.notifications.onButtonClicked.addListener(baixar);
+chrome.notifications.onClicked.addListener(baixar);
+
+chrome.contextMenus.onClicked.addListener(async info => {
+  if (!(await concordou())) return void boasVindas();
+  let r;
+  const pedido = { endereco: info.srcUrl };
+  if (PROGRAMAS[info.menuItemId]) pedido.destino = info.menuItemId;
+  try {
+    r = /^https?:/.test(info.srcUrl || "")
+      ? await chrome.runtime.sendNativeMessage("com.rogerio.paste", pedido)
+      : { codigo: "endereco_bloqueado" };
+  } catch (e) { // Chrome's own message when the Windows program (native host) isn't installed: offer the download
+    r = { codigo: /native messaging host not found/i.test(String(e && e.message)) ? "programa_ausente" : "sem_resposta" };
+  }
+  r = r || {};
+  const msgs = await mensagensDe(r.idioma);
+  if (r.codigo === "cancelado") return; // closed the "Send to" window: nothing was sent, nothing to say
+  // The menu follows the panel's language from the first use on (Chrome has no way to ask before a click).
+  if (msgs) chrome.contextMenus.update("jogar", { title: titulo = texto(msgs, "menu") }, () => void chrome.runtime.lastError);
+  vigiar(); // the port may have closed (helper updated, Chrome restarted it): reopen it
+  if (r.codigo === "programa_ausente") {
+    chrome.notifications.create("baixar-" + Date.now(), { type: "basic", iconUrl: "icone128.png", title: LANGUAGES.app,
+      message: texto(msgs, "app_missing", { app: LANGUAGES.app }), buttons: [{ title: texto(msgs, "download", { app: LANGUAGES.app }) }] });
+    return;
+  }
+  const t = typeof r.texto === "string" && r.texto ? r.texto
+    : r.codigo === "sem_resposta" ? texto(msgs, "not_responding")
+    : AVISOS[r.codigo] ? texto(msgs, AVISOS[r.codigo])
+    : SEM_PAINEL[r.codigo] ? texto(msgs, "panel_closed_in", { program: SEM_PAINEL[r.codigo] })
+    : texto(msgs, "unknown", { code: /^[a-z0-9_]{1,40}$/.test(r.codigo || "") ? r.codigo : "?" }); // never free text from outside
+  chrome.notifications.create({ type: "basic", iconUrl: "icone128.png", title: LANGUAGES.app, message: t });
+});
