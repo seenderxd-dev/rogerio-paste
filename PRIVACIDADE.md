@@ -29,7 +29,7 @@ Ele não tem conta, cadastro nem anúncio.
 - **Com o site da imagem:** quando é preciso, o ajudante baixa a imagem, GIF ou vídeo original direto do site de onde ela veio. O site recebe o pedido como em qualquer visita: o seu endereço IP e o nome "RogerioPaste/<versão>". Não usa cookies, login nem sessão do navegador. Para imagens copiadas fora do navegador (Discord, e-mail), o painel pergunta antes.
 - **Com o GitHub, para procurar versão nova:** ao abrir o painel, no máximo a cada 3 horas, ou quando você clica em "procurar versão nova". O GitHub recebe o seu IP e o nome do programa. Nada sobre você ou seus projetos vai junto. Uma versão nova só é instalada se você clicar em "Atualizar".
 - **Com o Claude, só se você conectar:** se você conectar o Relic Paste ao Claude (Claude Desktop ou Claude Code), o Claude recebe o que pedir e as respostas: o nome do projeto, a sequência ou composição aberta, o tempo da agulha, os marcadores da timeline, os nomes dos arquivos nas pastas em que ele procurou, os links ou arquivos que ele mandou colar e a resposta do painel. Isso vai para a Anthropic pela sua própria conta do Claude, pelos termos dela; nada vai para o autor. O Relic Paste nunca se conecta ao Claude sozinho.
-- **Com o Google, para os relatórios de problema:** só se você aceitar. Veja abaixo.
+- **Com o Sentry, para os relatórios de problema:** só se você aceitar. Veja abaixo.
 
 ## Relatórios de problema
 
@@ -52,7 +52,7 @@ Quando alguma operação dá errado, o painel grava em `%LOCALAPPDATA%\Clipboard
 O painel também conta quantas operações deram certo e quantas deram errado desde o último envio.
 
 ### O que é enviado, se você aceitar
-Os problemas guardados (até 100 por vez), com os itens acima, e a contagem de operações que deram certo e errado. Depois de um envio que deu certo, os problemas enviados saem da lista que espera no seu computador. Se o envio falhar (sem internet, ou a planilha recusou), eles continuam guardados e o painel tenta de novo depois.
+Os problemas guardados (até 100 por vez), com os itens acima, e a contagem de operações que deram certo e errado. Problemas iguais vão juntos, como um só com a quantidade de vezes, e cada tipo de problema vai no máximo uma vez por dia. Depois de um envio que deu certo, os problemas enviados saem da lista que espera no seu computador. Se o envio falhar (sem internet, ou o serviço recusou), eles continuam guardados e o painel tenta de novo depois.
 
 ### Para que serve
 Para o autor descobrir o que mais dá errado e corrigir. Não é usado para propaganda, não é vendido e não é usado para outro fim.
@@ -61,14 +61,15 @@ Para o autor descobrir o que mais dá errado e corrigir. Não é usado para prop
 O seu consentimento: a resposta "Sim, mandar", a caixinha marcada ou o seu clique em "Mandar agora". Você pode retirar a qualquer momento desmarcando a caixinha. Retirar não muda o que já foi enviado; para apagar isso, veja "Seus direitos" abaixo.
 
 ### Para onde vai e quem tem acesso
-- O envio vai, por HTTPS, para um script do Google Apps Script que grava numa planilha do Google na conta do autor.
-- O Google recebe o pedido como em qualquer acesso, incluindo o seu endereço IP. A planilha não grava o IP.
-- O Google pode guardar os dados em servidores fora do Brasil.
-- Quem pode ver os relatórios: o autor e o Google, como prestador do serviço. Eles não são compartilhados com mais ninguém.
+- O envio vai, por HTTPS, para o Sentry (Functional Software, Inc.), um serviço de registro de erros, na conta do autor, com os dados guardados em servidores na União Europeia (Alemanha).
+- O Sentry recebe o pedido como em qualquer acesso, incluindo o seu endereço IP. A conta do autor está configurada para não guardar o IP, e o Sentry limpa dados sensíveis que reconhece antes de gravar.
+- Os dados ficam fora do Brasil, na União Europeia.
+- Quem pode ver os relatórios: o autor e o Sentry, como prestador do serviço. Eles não são compartilhados com mais ninguém.
+- Até a atualização de 14 de dezembro de 2026, o Relic Paste mandava para uma planilha do Google na conta do autor. Ela continua recebendo das instalações que ainda não atualizaram e é apagada depois de 12 meses.
 
 ### Por quanto tempo fica guardado
 - **No seu computador:** os últimos 300 problemas e um registro de até cerca de 1 MB. O mais antigo sai sozinho. O número da instalação fica nas configurações do painel.
-- **Na planilha do autor:** até 12 meses; depois são apagados.
+- **No Sentry:** 30 dias; depois são apagados sozinhos.
 
 ## O que ele não faz
 

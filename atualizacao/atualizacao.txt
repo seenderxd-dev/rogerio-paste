@@ -1,61 +1,33 @@
 rogerio-paste-atualizacao 1
-numero 5
+numero 6
 versao 1.0.0
-mudou Versão 1.0.0: saiu do beta, com ícone novo (a folha alfinetada)
-mudou Efeitos sonoros: MP3 e WAV entram numa faixa de áudio livre no Premiere, ou como camada no After
-mudou Vídeo entra com o som, e MP4 ou MP3 copiado no Explorer também cola
-mudou Funciona com o Claude (IA): ele acha memes e sons e cola pra você. Engrenagem > Claude
-mudou O Claude só cola de sites de mídia confiáveis, a não ser que você desmarque a caixinha na engrenagem
-mudou Vídeo de câmera (áudio LPCM e AC-3) entra junto com o som
-mudou O instalador abre em inglês; dá pra trocar o idioma na primeira tela
-mudou Correções de segurança e estabilidade
-mudou [en-US] Version 1.0.0: out of beta, with a new icon (the pinned leaf)
-mudou [en-US] Sound effects: MP3 and WAV go on a free audio track in Premiere, or as a layer in After
-mudou [en-US] Videos keep their sound, and an MP4 or MP3 copied in File Explorer pastes too
-mudou [en-US] Works with Claude (AI): it finds memes and sounds and pastes them for you. Gear > Claude
-mudou [en-US] Claude only pastes from trusted media sites, unless you untick the box in the gear menu
-mudou [en-US] Safety and stability fixes
-mudou [pt-BR] Versão 1.0.0: saiu do beta, com ícone novo (a folha alfinetada)
-mudou [pt-BR] Efeitos sonoros: MP3 e WAV entram numa faixa de áudio livre no Premiere, ou como camada no After
-mudou [pt-BR] Vídeo entra com o som, e MP4 ou MP3 copiado no Explorer também cola
-mudou [pt-BR] Funciona com o Claude (IA): ele acha memes e sons e cola pra você. Engrenagem > Claude
-mudou [pt-BR] O Claude só cola de sites de mídia confiáveis, a não ser que você desmarque a caixinha na engrenagem
-mudou [pt-BR] Vídeo de câmera (áudio LPCM e AC-3) entra junto com o som
-mudou [pt-BR] O instalador abre em inglês; dá pra trocar o idioma na primeira tela
-mudou [pt-BR] Correções de segurança e estabilidade
-mudou [es-ES] Versión 1.0.0: sale de la beta, con un icono nuevo (la hoja con alfiler)
-mudou [es-ES] Efectos de sonido: MP3 y WAV van a una pista de audio libre en Premiere, o como capa en After
-mudou [es-ES] Los videos conservan su sonido, y un MP4 o MP3 copiado en el Explorador también se pega
-mudou [es-ES] Funciona con Claude (IA): busca memes y sonidos y los pega por ti. Engranaje > Claude
-mudou [es-ES] Claude solo pega desde sitios de medios de confianza, salvo que desmarques la casilla en el engranaje
-mudou [es-ES] Correcciones de seguridad y estabilidad
-mudou [fr-FR] Version 1.0.0 : sortie de la bêta, avec une nouvelle icône (la feuille épinglée)
-mudou [fr-FR] Effets sonores : MP3 et WAV vont sur une piste audio libre dans Premiere, ou en calque dans After
-mudou [fr-FR] Les vidéos gardent leur son, et un MP4 ou MP3 copié dans l'Explorateur se colle aussi
-mudou [fr-FR] Fonctionne avec Claude (IA) : il trouve des mèmes et des sons et les colle pour vous. Engrenage > Claude
-mudou [fr-FR] Claude ne colle que depuis des sites de confiance, sauf si vous décochez la case dans l'engrenage
-mudou [fr-FR] Corrections de sécurité et de stabilité
-mudou [de-DE] Version 1.0.0: raus aus der Beta, mit neuem Symbol (das angepinnte Blatt)
-mudou [de-DE] Soundeffekte: MP3 und WAV landen in Premiere auf einer freien Audiospur, in After als Ebene
-mudou [de-DE] Videos behalten ihren Ton, und eine im Explorer kopierte MP4 oder MP3 lässt sich auch einfügen
-mudou [de-DE] Funktioniert mit Claude (KI): Er findet Memes und Sounds und fügt sie für dich ein. Zahnrad > Claude
-mudou [de-DE] Claude fügt nur von vertrauenswürdigen Medienseiten ein, außer du entfernst das Häkchen im Zahnrad
-mudou [de-DE] Sicherheits- und Stabilitätskorrekturen
-mudou [ja-JP] バージョン 1.0.0：ベータ版を卒業し、新しいアイコン（ピン留めの葉）に
-mudou [ja-JP] 効果音：MP3 と WAV は Premiere では空いているオーディオトラックに、After ではレイヤーとして入ります
-mudou [ja-JP] 動画は音声付きで入り、エクスプローラーでコピーした MP4 や MP3 も貼り付けられます
-mudou [ja-JP] Claude（AI）に対応：ミームや効果音を探して貼り付けます。歯車 > Claude
-mudou [ja-JP] Claude は信頼できるメディアサイトからのみ貼り付けます（歯車のチェックを外すと解除）
-mudou [ja-JP] セキュリティと安定性の修正
-mudou [zh-CN] 1.0.0 版：正式版，新图标（钉住的叶子）
-mudou [zh-CN] 音效：MP3 和 WAV 在 Premiere 中放到空闲的音频轨道，在 After 中作为图层
-mudou [zh-CN] 视频保留声音，在资源管理器中复制的 MP4 或 MP3 也能粘贴
-mudou [zh-CN] 支持 Claude（AI）：它会找表情包和音效并帮你粘贴。齿轮 > Claude
-mudou [zh-CN] Claude 只从可信的媒体网站粘贴，除非你在齿轮菜单中取消勾选
-mudou [zh-CN] 安全性和稳定性修复
+mudou Os relatórios de problema (só se você disse sim) agora vão para o Sentry, em servidores na União Europeia
+mudou Problemas iguais vão juntos, no máximo uma vez por dia, para não mandar repetido
+mudou A pergunta da primeira abertura e a caixinha na tela "problemas" continuam iguais
+mudou Nada é enviado se você disse não ou ainda não respondeu
+mudou Nada mudou no jeito de colar: imagem, GIF, vídeo com som e efeitos sonoros funcionam igual
+mudou O Claude continua colando só de sites de mídia confiáveis (dá para liberar na engrenagem)
+mudou Política de privacidade atualizada (cultproduction.com.br)
+mudou Correções pequenas
+mudou [en-US] Problem reports (only if you said yes) now go to Sentry, on servers in the EU
+mudou [en-US] Identical problems go together, at most once a day
+mudou [en-US] Nothing changed in how you paste
+mudou [pt-BR] Os relatórios de problema (só se você disse sim) agora vão para o Sentry, em servidores na União Europeia
+mudou [pt-BR] Problemas iguais vão juntos, no máximo uma vez por dia, para não mandar repetido
+mudou [pt-BR] A pergunta da primeira abertura e a caixinha na tela "problemas" continuam iguais
+mudou [pt-BR] Nada é enviado se você disse não ou ainda não respondeu
+mudou [pt-BR] Nada mudou no jeito de colar: imagem, GIF, vídeo com som e efeitos sonoros funcionam igual
+mudou [pt-BR] O Claude continua colando só de sites de mídia confiáveis (dá para liberar na engrenagem)
+mudou [pt-BR] Política de privacidade atualizada (cultproduction.com.br)
+mudou [pt-BR] Correções pequenas
+mudou [es-ES] Los informes de problemas (solo si dijiste que sí) ahora van a Sentry, en servidores de la UE; los iguales van juntos, como mucho una vez al día
+mudou [fr-FR] Les rapports de problème (seulement si vous avez dit oui) vont maintenant à Sentry, sur des serveurs dans l'UE ; regroupés, une fois par jour au plus
+mudou [de-DE] Problemberichte (nur wenn du zugestimmt hast) gehen jetzt an Sentry, auf Servern in der EU; gleiche zusammen, höchstens einmal am Tag
+mudou [ja-JP] 問題レポート（同意した場合のみ）は EU のサーバーにある Sentry に送られます。同じ問題はまとめて、1 日 1 回まで
+mudou [zh-CN] 问题报告（仅在你同意时）现在发送到位于欧盟服务器的 Sentry；相同问题合并，每天最多一次
 arquivo 8d2b537d563c2278d8528f66b57af9cee6a31dfd75f39e6fe188d343ab0b5bde 6223 painel/arquivos.js
 arquivo 9bdf51a4df97d72177f08848dba9fb87ac4e3412d40d4fb97e101eb6a59a26db 7327 painel/atualizar.js
-arquivo 0b0c3a034cdee160029fc297334a43733fcbc229bea79f6b0f49e30ecb8ea01f 123904 painel/bin/ajudante.exe
+arquivo 69104240d22208da2376879f84389ae51c0325e381d91b36f9e0ca2de14d4a78 127488 painel/bin/ajudante.exe
 arquivo f1e708279e1dbd7c02f71a4d20960f2b81d060c726c711b556d267ff21f30de3 94887424 painel/bin/ffmpeg/avcodec-63.dll
 arquivo 2bf0b8878e2962074a6145b36fc61e2d43211fd3e3ba0dfb05e9f5cfbaff97f8 4950528 painel/bin/ffmpeg/avdevice-63.dll
 arquivo 29af8c7fd2b04c5cb11b31154be523af6da24fda724e6d236ebc012582081bbb 32261120 painel/bin/ffmpeg/avfilter-12.dll
@@ -71,7 +43,7 @@ arquivo e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8 4352 pa
 arquivo da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768 7651 painel/bin/ffmpeg/LICENSE.txt
 arquivo 1d3a1185503f540ae9eea6d23b21c86892013c9b01e36e980795b1acff76849d 754688 painel/bin/ffmpeg/swresample-7.dll
 arquivo b08ac06e5c70f4e253cfd18f874ee9298da2297d8a99df0625bc459e7a784eb3 2422784 painel/bin/ffmpeg/swscale-10.dll
-arquivo 5fa32bf2824b3fceffba5c3715f09cc00b25e7e0a0607b5eecdc3e1b335ad180 61498 painel/claude/relic-paste.mcpb
+arquivo af236a30f4b1d55c58d447544e39c9c7584c066b31b6fecb06d06fca21a3a4bd 63358 painel/claude/relic-paste.mcpb
 arquivo eedc2c7033fcb546a820ff818f842a6df1475e4db47f80bc04969472844ed60d 3543 painel/conexao.js
 arquivo a2f07aec3f71a678e4784efefcc4055d1d60d7339eeb137d60cbbeaa7d9b9a99 1573 painel/CSXS/manifest.xml
 arquivo 353c576959e6ed8adedd77d068dc95c87d8fd1535022a4ea96b256cb3a0d1037 15820 painel/host.jsx
@@ -90,7 +62,7 @@ arquivo 61290ee12d660a93bb263d4fa25fbb3faf218bf2b3f0ee300941909636e68d32 18921 p
 arquivo e2c9fbc998c20f2d0db40b780d6cd8df19ba16b82dae7739c60adf798eba61fa 2766 painel/logo.png
 arquivo c4a429aea1a5155b33e318f7d1030d5c24a04eccdf03714cb33e85876b46e5dc 23960 painel/main.js
 arquivo d52dd8b6f0b77ae844a61104ee4b042efa5ebd50bf3d5c1af7206f948b863aeb 3474 painel/mensagens.js
-arquivo a673443e9b0ce7ff2ec64849a6630f1d9c60f60a7ba4436ed69a1bf901af9642 17867 painel/META-INF/signatures.xml
+arquivo 95b82519f706e7ce31892bdfcbe01402d4096fe60cdb3b4f0b8cc43be473ec2d 17867 painel/META-INF/signatures.xml
 arquivo 6f4ece9eef5c4e518ad56a6f82d14e95f93e4e5d07b1cb8d22de8666d7ac3d7f 41 painel/mimetype
 arquivo be5f64087a8bf0701f86c6219c2903b55442b1aab96dd0b118194e767735aa16 9733 painel/relatos.js
 arquivo 323b3dc10cff5283918324797fb998535431ce5fe70723a576174085448c9b11 3408 extensao/_locales/de/messages.json

@@ -29,7 +29,7 @@ It has no account, sign-up or advertising.
 - **With the image's site:** when needed, the helper downloads the original image, GIF or video straight from the site it came from. The site receives the request like any visit: your IP address and the name "RogerioPaste/<version>". It uses no cookies, login or browser session. For images copied outside the browser (Discord, e-mail), the panel asks first.
 - **With GitHub, to check for a new version:** when the panel opens, at most every 3 hours, or when you click "check for a new version". GitHub receives your IP and the program's name. Nothing about you or your projects goes with it. A new version is only installed if you click "Update".
 - **With Claude, only if you connect it:** if you connect Relic Paste to Claude (Claude Desktop or Claude Code), Claude receives what it asks for and the answers: the project name, the open sequence or composition, the playhead time, the markers of the timeline, the names of the files in folders it searched, the links or files it asked to paste and the panel's reply. That goes to Anthropic through your own Claude account, under its terms; nothing goes to the author. Relic Paste never connects to Claude by itself.
-- **With Google, for problem reports:** only if you agree. See below.
+- **With Sentry, for problem reports:** only if you agree. See below.
 
 ## Problem reports
 
@@ -52,7 +52,7 @@ When an operation goes wrong, the panel writes to `%LOCALAPPDATA%\ClipboardPaste
 The panel also counts how many operations succeeded and how many failed since the last sending.
 
 ### What is sent, if you agree
-The stored problems (up to 100 at a time), with the items above, and the count of operations that succeeded and failed. After a successful sending, the problems sent are removed from the list waiting on your computer. If sending fails (no internet, or the spreadsheet refused), they stay stored and the panel tries again later.
+The stored problems (up to 100 at a time), with the items above, and the count of operations that succeeded and failed. Identical problems go together, as one with the number of times, and each kind of problem is sent at most once a day. After a successful sending, the problems sent are removed from the list waiting on your computer. If sending fails (no internet, or the service refused), they stay stored and the panel tries again later.
 
 ### What it is for
 For the author to find out what goes wrong most and fix it. It is not used for advertising, it is not sold and it is not used for any other purpose.
@@ -61,14 +61,15 @@ For the author to find out what goes wrong most and fix it. It is not used for a
 Your consent: the "Yes, send" answer, the ticked box, or your click on "Send now". You can withdraw it at any time by unticking the box. Withdrawing does not affect what was already sent; to delete that, see "Your rights" below.
 
 ### Where it goes and who has access
-- It is sent, over HTTPS, to a Google Apps Script that writes to a Google spreadsheet in the author's account.
-- Google receives the request like any access, including your IP address. The spreadsheet does not store the IP.
-- Google may store the data on servers outside Brazil.
-- Who can see the reports: the author, and Google as the service provider. They are not shared with anyone else.
+- It is sent, over HTTPS, to Sentry (Functional Software, Inc.), an error-tracking service, in the author's account, with the data stored on servers in the European Union (Germany).
+- Sentry receives the request like any access, including your IP address. The author's account is set not to store the IP, and Sentry scrubs sensitive data it recognizes before storing.
+- The data is stored outside Brazil, in the European Union.
+- Who can see the reports: the author, and Sentry as the service provider. They are not shared with anyone else.
+- Until the update of December 14, 2026, Relic Paste sent to a Google spreadsheet in the author's account. It still receives from installations that have not updated yet, and is deleted after 12 months.
 
 ### How long it is kept
 - **On your computer:** the last 300 problems and a log of up to about 1 MB. The oldest goes away by itself. The installation number stays in the panel's settings.
-- **In the author's spreadsheet:** up to 12 months; after that they are deleted.
+- **At Sentry:** 30 days; after that they are deleted automatically.
 
 ## What it does not do
 
