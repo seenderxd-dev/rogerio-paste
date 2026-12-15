@@ -1,6 +1,6 @@
 rogerio-paste-variantes 1
-numero 6
+numero 7
 variante premiere b92120e0e21384096a8ba2c00420ffd0fdf25a19b24a13d50e985cc38dac45b9 1525 CSXS/manifest.xml
-variante premiere 1611ae99b5d306ea7bcd82b776ebd0ec675ba73b90c2761421b1cc287b4bdda4 17867 META-INF/signatures.xml
+variante premiere 84468c215048b5d2a9472cfb8ba92df7e5235650963f08d847ec09bb2751aba0 17871 META-INF/signatures.xml
 variante after 368015c2c73b411b84654fc64ef79b069da01924f0d51aa4bf1b745cdaf10675 1525 CSXS/manifest.xml
-variante after 593ee16d69b5e96fa0759547f669299cf9690ddf5f755c16a3a23a0cb74aad26 17871 META-INF/signatures.xml
+variante after 4c26cf24283814380a19732c72ecf413282b8d0cddb9123b68b383d634ccad46 17871 META-INF/signatures.xml

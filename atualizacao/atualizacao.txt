@@ -1,33 +1,38 @@
 rogerio-paste-atualizacao 1
-numero 6
+numero 7
 versao 1.0.0
-mudou Os relatórios de problema (só se você disse sim) agora vão para o Sentry, em servidores na União Europeia
-mudou Problemas iguais vão juntos, no máximo uma vez por dia, para não mandar repetido
-mudou A pergunta da primeira abertura e a caixinha na tela "problemas" continuam iguais
-mudou Nada é enviado se você disse não ou ainda não respondeu
-mudou Nada mudou no jeito de colar: imagem, GIF, vídeo com som e efeitos sonoros funcionam igual
-mudou O Claude continua colando só de sites de mídia confiáveis (dá para liberar na engrenagem)
-mudou Política de privacidade atualizada (cultproduction.com.br)
+mudou A extensão do Chrome agora está na Chrome Web Store: o botão do painel abre direto lá
+mudou Instalou a extensão com o painel aberto? O aviso "conectada" aparece sozinho, sem reabrir o painel
+mudou Quem já usa a extensão pela pasta não precisa fazer nada: ela continua funcionando
+mudou Se trocar pela da loja, remova a antiga em chrome://extensions, senão o menu aparece duas vezes
+mudou O fim da instalação também abre a página da loja
+mudou Guia do Chrome atualizado nos 7 idiomas
+mudou Nada mudou no jeito de colar
 mudou Correções pequenas
-mudou [en-US] Problem reports (only if you said yes) now go to Sentry, on servers in the EU
-mudou [en-US] Identical problems go together, at most once a day
-mudou [en-US] Nothing changed in how you paste
-mudou [pt-BR] Os relatórios de problema (só se você disse sim) agora vão para o Sentry, em servidores na União Europeia
-mudou [pt-BR] Problemas iguais vão juntos, no máximo uma vez por dia, para não mandar repetido
-mudou [pt-BR] A pergunta da primeira abertura e a caixinha na tela "problemas" continuam iguais
-mudou [pt-BR] Nada é enviado se você disse não ou ainda não respondeu
-mudou [pt-BR] Nada mudou no jeito de colar: imagem, GIF, vídeo com som e efeitos sonoros funcionam igual
-mudou [pt-BR] O Claude continua colando só de sites de mídia confiáveis (dá para liberar na engrenagem)
-mudou [pt-BR] Política de privacidade atualizada (cultproduction.com.br)
+mudou [en-US] The Chrome extension is now in the Chrome Web Store: the panel button opens it there
+mudou [en-US] If you install the extension with the panel open, the panel shows "connected" by itself
+mudou [en-US] Already using the extension from the folder? It keeps working. If you switch to the store one, remove the old one
+mudou [pt-BR] A extensão do Chrome agora está na Chrome Web Store: o botão do painel abre direto lá
+mudou [pt-BR] Instalou a extensão com o painel aberto? O aviso "conectada" aparece sozinho, sem reabrir o painel
+mudou [pt-BR] Quem já usa a extensão pela pasta não precisa fazer nada: ela continua funcionando
+mudou [pt-BR] Se trocar pela da loja, remova a antiga em chrome://extensions, senão o menu aparece duas vezes
+mudou [pt-BR] O fim da instalação também abre a página da loja
+mudou [pt-BR] Guia do Chrome atualizado nos 7 idiomas
+mudou [pt-BR] Nada mudou no jeito de colar
 mudou [pt-BR] Correções pequenas
-mudou [es-ES] Los informes de problemas (solo si dijiste que sí) ahora van a Sentry, en servidores de la UE; los iguales van juntos, como mucho una vez al día
-mudou [fr-FR] Les rapports de problème (seulement si vous avez dit oui) vont maintenant à Sentry, sur des serveurs dans l'UE ; regroupés, une fois par jour au plus
-mudou [de-DE] Problemberichte (nur wenn du zugestimmt hast) gehen jetzt an Sentry, auf Servern in der EU; gleiche zusammen, höchstens einmal am Tag
-mudou [ja-JP] 問題レポート（同意した場合のみ）は EU のサーバーにある Sentry に送られます。同じ問題はまとめて、1 日 1 回まで
-mudou [zh-CN] 问题报告（仅在你同意时）现在发送到位于欧盟服务器的 Sentry；相同问题合并，每天最多一次
+mudou [es-ES] La extensión de Chrome ya está en Chrome Web Store: el botón del panel la abre allí
+mudou [es-ES] ¿Ya la usas desde la carpeta? Sigue funcionando. Si la cambias por la de la tienda, quita la antigua
+mudou [fr-FR] L’extension Chrome est maintenant dans le Chrome Web Store : le bouton du panneau l’ouvre directement
+mudou [fr-FR] Vous l’utilisez déjà depuis le dossier ? Elle continue de fonctionner. Si vous passez à celle du Store, supprimez l’ancienne
+mudou [de-DE] Die Chrome-Erweiterung gibt es jetzt im Chrome Web Store: Die Schaltfläche im Panel öffnet sie dort
+mudou [de-DE] Du nutzt sie schon aus dem Ordner? Sie funktioniert weiter. Wenn du zur Version aus dem Store wechselst, entferne die alte
+mudou [ja-JP] Chrome 拡張機能が Chrome ウェブストアで公開されました。パネルのボタンからストアのページが開きます
+mudou [ja-JP] フォルダーから追加した拡張機能はそのまま使えます。ストア版に切り替える場合は、古いほうを削除してください
+mudou [zh-CN] Chrome 扩展已上架 Chrome 应用商店：点击面板中的按钮即可打开
+mudou [zh-CN] 已经从文件夹添加的扩展可以继续使用。如果改用商店版本，请移除旧的
 arquivo 8d2b537d563c2278d8528f66b57af9cee6a31dfd75f39e6fe188d343ab0b5bde 6223 painel/arquivos.js
 arquivo 9bdf51a4df97d72177f08848dba9fb87ac4e3412d40d4fb97e101eb6a59a26db 7327 painel/atualizar.js
-arquivo 69104240d22208da2376879f84389ae51c0325e381d91b36f9e0ca2de14d4a78 127488 painel/bin/ajudante.exe
+arquivo fe94af0eb915c3beb00b8d6ca3c4e4c0e8f12348f8cfacc7da26d693d92710a6 127488 painel/bin/ajudante.exe
 arquivo f1e708279e1dbd7c02f71a4d20960f2b81d060c726c711b556d267ff21f30de3 94887424 painel/bin/ffmpeg/avcodec-63.dll
 arquivo 2bf0b8878e2962074a6145b36fc61e2d43211fd3e3ba0dfb05e9f5cfbaff97f8 4950528 painel/bin/ffmpeg/avdevice-63.dll
 arquivo 29af8c7fd2b04c5cb11b31154be523af6da24fda724e6d236ebc012582081bbb 32261120 painel/bin/ffmpeg/avfilter-12.dll
@@ -43,7 +48,7 @@ arquivo e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8 4352 pa
 arquivo da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768 7651 painel/bin/ffmpeg/LICENSE.txt
 arquivo 1d3a1185503f540ae9eea6d23b21c86892013c9b01e36e980795b1acff76849d 754688 painel/bin/ffmpeg/swresample-7.dll
 arquivo b08ac06e5c70f4e253cfd18f874ee9298da2297d8a99df0625bc459e7a784eb3 2422784 painel/bin/ffmpeg/swscale-10.dll
-arquivo af236a30f4b1d55c58d447544e39c9c7584c066b31b6fecb06d06fca21a3a4bd 63358 painel/claude/relic-paste.mcpb
+arquivo c9ff197805007139454d14790caa51a4aa293d405ecf8a1b6f0dbafeb5fe2660 63359 painel/claude/relic-paste.mcpb
 arquivo eedc2c7033fcb546a820ff818f842a6df1475e4db47f80bc04969472844ed60d 3543 painel/conexao.js
 arquivo a2f07aec3f71a678e4784efefcc4055d1d60d7339eeb137d60cbbeaa7d9b9a99 1573 painel/CSXS/manifest.xml
 arquivo 353c576959e6ed8adedd77d068dc95c87d8fd1535022a4ea96b256cb3a0d1037 15820 painel/host.jsx
@@ -51,18 +56,18 @@ arquivo 39f20eafb79b1c29423844967df6128fe98cd12c4b8f8a57377cbc0b5a1c5f90 8253 pa
 arquivo 5b1d8eb41134746b8131e7ef09001de0b698a7c4ef473dfc0fdec2b83844cd45 819 painel/icone.png
 arquivo 2a7a3b4738c9acf324fc0ced9cba7eaa79512fb0413296dec20190c573ca49a7 1602 painel/icone@2x.png
 arquivo 433532d7dc8e36f05001ad512d971854b17d093a4972566927e9875bff149b6e 6639 painel/index.html
-arquivo b55937ff4d5240eec3c6b7c1904f44ed7378f592cef6f36c7d1d92f5c118e3e3 4056 painel/languages.js
-arquivo 835a84525fc84882b101ec9fcbcaa9c9c857d13c5374fc3388544f388aa21255 21925 painel/locales/de-DE.json
-arquivo 2b7316ce204abbf2eb9db803343ae9ae1d1d56988f651f90c72c3f3c134c6b53 18760 painel/locales/en-US.json
-arquivo 7e81fe1e7414b58fc58ab9e8b893ee1e249fd8137f1b4cf0f44c7c970ff57e02 20044 painel/locales/es-ES.json
-arquivo e061efa901933d1dab391bcd3747eec114d6c14cacf213edad53a37ed4f2d7fa 21793 painel/locales/fr-FR.json
-arquivo ac3d2f82edfaf3096e1c358ee4c696c751e334a53e8378ccfaa92ea2c09acd22 27691 painel/locales/ja-JP.json
-arquivo f47a3cb35882a32c9577dcdcdd43608baa802be2338021419075f32c01d7cca1 19251 painel/locales/pt-BR.json
-arquivo 61290ee12d660a93bb263d4fa25fbb3faf218bf2b3f0ee300941909636e68d32 18921 painel/locales/zh-CN.json
+arquivo 94016781da8ef66927af3d89e44239eb20561494f3796901e77c58da7ef5399c 3800 painel/languages.js
+arquivo 019a6ef4e4ff8e7b1e8c393f2663ea644709feffe5ab71a65937fe0beaf7ec9b 22095 painel/locales/de-DE.json
+arquivo e38b5981eeaf9b0b8087004c1e99ca7491c3e492d059c984b4d6091b589e38ba 18895 painel/locales/en-US.json
+arquivo 79ffe9c30da929c89672bcfe9cb1adf5fa6283b6894e8676e8ec0405a10daadb 20214 painel/locales/es-ES.json
+arquivo 451a004b48bad5f94783c042d9b165667ed186cdd479f52e162e0a3518a74ece 21978 painel/locales/fr-FR.json
+arquivo b5675e174f6982acba5a262d09b6af99991f5fd632385ae630fd96b767eb513f 27911 painel/locales/ja-JP.json
+arquivo 41b0a50ca3b8c0a4f653614b064ce400a489592ab8e1ae37b6b8af63dac8a191 19412 painel/locales/pt-BR.json
+arquivo 5dd57020537e4f22099f700d9a66e28cd0517dc4335c81daba24b4e8a1ae78da 19070 painel/locales/zh-CN.json
 arquivo e2c9fbc998c20f2d0db40b780d6cd8df19ba16b82dae7739c60adf798eba61fa 2766 painel/logo.png
-arquivo c4a429aea1a5155b33e318f7d1030d5c24a04eccdf03714cb33e85876b46e5dc 23960 painel/main.js
+arquivo 0f51a3482dca45656776f307422db0e6ce82e22b575c03621a963483ddb9acad 24334 painel/main.js
 arquivo d52dd8b6f0b77ae844a61104ee4b042efa5ebd50bf3d5c1af7206f948b863aeb 3474 painel/mensagens.js
-arquivo 95b82519f706e7ce31892bdfcbe01402d4096fe60cdb3b4f0b8cc43be473ec2d 17867 painel/META-INF/signatures.xml
+arquivo 3d265bd81c7f6dd08001286e27e3e6643c7ef32d364b883d97f2fb4b482405af 17871 painel/META-INF/signatures.xml
 arquivo 6f4ece9eef5c4e518ad56a6f82d14e95f93e4e5d07b1cb8d22de8666d7ac3d7f 41 painel/mimetype
 arquivo be5f64087a8bf0701f86c6219c2903b55442b1aab96dd0b118194e767735aa16 9733 painel/relatos.js
 arquivo 323b3dc10cff5283918324797fb998535431ce5fe70723a576174085448c9b11 3408 extensao/_locales/de/messages.json
@@ -80,5 +85,5 @@ arquivo 8b1622df288faba0e10594d8a8b4c6f486ad20a5eeb078bd5a253f61fa3988ae 6291 ex
 arquivo c3684f3a5e5512ad54557181bd2a65d8718178b374d21816f82a931d15c34c72 589 extensao/icone16.png
 arquivo ad9ece83c377bf3f928baef20f7ac82344e824a6f178b33e0930de26cfb1bdaf 1216 extensao/icone32.png
 arquivo 1146abfdc34947eac5f26dee6a8297394181ad57d9107e93b67d80a11ea1ee3a 1942 extensao/icone48.png
-arquivo b55937ff4d5240eec3c6b7c1904f44ed7378f592cef6f36c7d1d92f5c118e3e3 4056 extensao/languages.js
+arquivo 94016781da8ef66927af3d89e44239eb20561494f3796901e77c58da7ef5399c 3800 extensao/languages.js
 arquivo 05c02b24b4e658de0804d9bd423b8e33166aa272e3b20eae4216a245858764ef 883 extensao/manifest.json
